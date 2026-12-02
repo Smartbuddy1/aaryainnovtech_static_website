@@ -156,7 +156,7 @@ const organicWasteComposter = {
   navLabel: "Green Waste Reprocessor",
   subtitle: "Converts biodegradable waste into compost in 24-36 hours",
   summary:
-    "The Green Waste Reprocessor breaks down complex biodegradable waste into simpler forms and converts it into compost. It uses a geared motor for mixing and churning and a high-speed motor to crush waste material.",
+    "Composting Machine operates with a simple mechanism that breaks down the complex biodegradable waste into its simpler forms, and converts into compost. The machine is empowered by a geared motor for mixing & churning purpose and high speed motor to crush the waste material.",
   image: profileProductImage("organic-waste-composter.jpg"),
   imageAlt: "Green Waste Reprocessor machine",
   galleryImages: [
