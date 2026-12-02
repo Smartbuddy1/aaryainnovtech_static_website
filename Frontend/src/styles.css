@@ -15883,6 +15883,71 @@ textarea::placeholder {
   font-weight: 700;
 }
 
+.product-category-tab-content .product-model-capacities {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.product-model-capacities th,
+.product-model-capacities td {
+  padding: 5px 12px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.product-models-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid rgba(16, 35, 30, 0.16);
+  border-radius: 12px;
+  color: #10231e;
+  background: #fff;
+}
+
+.product-models-dialog::backdrop {
+  background: rgba(9, 31, 45, 0.56);
+}
+
+.product-models-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.product-models-dialog-header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.product-models-dialog-header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(16, 35, 30, 0.16);
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .product-category-actions.product-category-actions--with-models {
+    flex-direction: row !important;
+  }
+
+  .product-category-actions--with-models .button {
+    flex: 1 1 auto;
+    width: auto !important;
+    padding-inline: 14px;
+  }
+}
+
 .product-category-detail-list {
   display: grid;
   gap: 12px;

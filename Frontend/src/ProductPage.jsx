@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
   Users,
   Wrench,
+  X,
 } from "lucide-react";
 import { productPages, productPageList } from "./productPages.js";
 import { deduplicateImages } from "./utils/galleryUtils.js";
@@ -69,6 +70,9 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
     [product]
   );
   const [activeImage, setActiveImage] = useState(galleryImages[0]);
+  const modelsDialogRef = useRef(null);
+  const modelsTitleId = useId();
+  const hasModels = product.modelCapacities?.length > 0;
 
   const isKiosk = kioskSlugs.includes(product.slug);
   const isVending = vendingSlugs.includes(product.slug);
@@ -165,7 +169,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
                 <li key={point}><CheckCircle2 size={17} /> <span>{point}</span></li>
               ))}
             </ul>
-            <div className="product-category-actions">
+            <div className={`product-category-actions${hasModels ? " product-category-actions--with-models" : ""}`}>
               {product.slug === "electronic-eco-toilet" && (
                 <a
                   className="button primary"
@@ -182,6 +186,16 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
               >
                 Enquire Now
               </button>
+              {hasModels && (
+                <button
+                  className="button outline-dark"
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => modelsDialogRef.current?.showModal()}
+                >
+                  Models
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -205,6 +219,36 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
         </div>
       </section>
 
+      {hasModels && (
+        <dialog ref={modelsDialogRef} className="product-models-dialog" aria-labelledby={modelsTitleId}>
+          <div className="product-models-dialog-header">
+            <h2 id={modelsTitleId}>{product.title} Models</h2>
+            <form method="dialog">
+              <button type="submit" aria-label="Close models">
+                <X size={20} aria-hidden="true" />
+              </button>
+            </form>
+          </div>
+          <div className="product-category-tab-content">
+            <table className="product-model-capacities" aria-label={`${product.title} model capacities`}>
+              <thead>
+                <tr>
+                  <th scope="col">Model No.</th>
+                  <th scope="col">Capacity (kg/day)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {product.modelCapacities.map(({ model, capacity }) => (
+                  <tr key={model}>
+                    <th scope="row">{model}</th>
+                    <td>{capacity}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </dialog>
+      )}
 
       <section className="product-category-more">
         <div className="container">
