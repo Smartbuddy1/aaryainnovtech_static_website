@@ -152,15 +152,15 @@ const bioDigester = {
 
 const organicWasteComposter = {
   slug: "organic-waste-composter",
-  title: "Organic Waste Composter",
-  navLabel: "Organic Waste Composter",
+  title: "Green Waste Reprocessor",
+  navLabel: "Green Waste Reprocessor",
   subtitle: "Converts biodegradable waste into compost in 24-36 hours",
   summary:
-    "The Organic Waste Composter breaks down complex biodegradable waste into simpler forms and converts it into compost. It uses a geared motor for mixing and churning and a high-speed motor to crush waste material.",
+    "The Green Waste Reprocessor breaks down complex biodegradable waste into simpler forms and converts it into compost. It uses a geared motor for mixing and churning and a high-speed motor to crush waste material.",
   image: profileProductImage("organic-waste-composter.jpg"),
-  imageAlt: "Organic Waste Composter machine",
+  imageAlt: "Green Waste Reprocessor machine",
   galleryImages: [
-    { src: profileProductImage("organic-waste-composter.jpg"), alt: "Organic Waste Composter machine from company profile" },
+    { src: profileProductImage("organic-waste-composter.jpg"), alt: "Green Waste Reprocessor machine from company profile" },
   ],
   heroPoints: [
     "Entire composting process in one machine",
@@ -196,12 +196,12 @@ const organicWasteComposter = {
     "Compact, safe and easy to operate.",
   ],
   brochureUrl: brochureFiles.organicWasteComposter,
-  brochureFilename: "Smart_Buddy_Organic_Waste_Composter.pdf",
+  brochureFilename: "Smart_Buddy_Green_Waste_Reprocessor.pdf",
   downloads: [
     {
-      label: "Organic Waste Composter brochure",
+      label: "Green Waste Reprocessor brochure",
       url: brochureFiles.organicWasteComposter,
-      filename: "Smart_Buddy_Organic_Waste_Composter.pdf",
+      filename: "Smart_Buddy_Green_Waste_Reprocessor.pdf",
     },
   ],
   quoteText: "Share your daily organic waste quantity to select the right AOWC model.",

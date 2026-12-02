@@ -42,7 +42,7 @@ function ContactPage({ onNavigateHome, onSubmit, mailStatus }) {
             <h2>Send your enquiry.</h2>
             <p>
               Share your enquiry for Electronic ECO Toilet, Bio-Digester, Organic Waste
-              Composter, PET Bottle Shredder, Computer Kiosk,
+              Green Waste Reprocessor, PET Bottle Shredder, Computer Kiosk,
               Vending Machines.
             </p>
 

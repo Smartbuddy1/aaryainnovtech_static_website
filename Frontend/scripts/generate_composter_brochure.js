@@ -151,7 +151,7 @@ async function generateComposterBrochure() {
   doc.font('Helvetica-Bold')
      .fontSize(13.5)
      .fillColor(COLORS.primary)
-     .text('SMART BUDDY ORGANIC WASTE COMPOSTER (OWC)', margin + 12, titleBoxY + 18);
+     .text('SMART BUDDY GREEN WASTE REPROCESSOR', margin + 12, titleBoxY + 18);
 
   // Subtitle
   doc.font('Helvetica-Oblique')
@@ -208,7 +208,7 @@ async function generateComposterBrochure() {
      .fontSize(7.3)
      .fillColor(COLORS.textDark)
      .text(
-       'The Smart Buddy Organic Waste Composter (OWC) is an advanced, fully automatic in-vessel aerobic composting system designed to treat biodegradable food and municipal waste on-site. Using special thermophilic microbial culture, precision heating, and continuous mechanical churning, it breaks down organic matter and yields rich, dry compost in just 18 to 24 hours with an 85-90% volume reduction.',
+       'The Smart Buddy Green Waste Reprocessor is an advanced, fully automatic in-vessel aerobic composting system designed to treat biodegradable food and municipal waste on-site. Using special thermophilic microbial culture, precision heating, and continuous mechanical churning, it breaks down organic matter and yields rich, dry compost in just 18 to 24 hours with an 85-90% volume reduction.',
        rightColX, heroY + 18, { width: colWidth, align: 'justify', lineGap: 1.5 }
      );
 
@@ -520,7 +520,7 @@ async function generateComposterBrochure() {
 
   return new Promise((resolve, reject) => {
     stream.on('finish', () => {
-      console.log(`Successfully generated Organic Waste Composter brochure: ${outputPath}`);
+      console.log(`Successfully generated Green Waste Reprocessor brochure: ${outputPath}`);
       resolve(outputPath);
     });
     stream.on('error', reject);

@@ -70,7 +70,7 @@ function PrivacyPolicyPage({ onNavigateHome }) {
             </div>
             <p>
               Product enquiries may relate to Electronic ECO Toilet, Bio-Digester,
-              Organic Waste Composter, PET Bottle Shredder / Reverse Vending Machine,
+              Green Waste Reprocessor, PET Bottle Shredder / Reverse Vending Machine,
               Computer Kiosk, and Vending Machines.
             </p>
           </div>

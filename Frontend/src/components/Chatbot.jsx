@@ -28,7 +28,7 @@ COMPLETE PRODUCT CATALOG & CATEGORIES OF AARYA INNOVTECH:
    - Sanitary Pad Incinerator: High-temperature smokeless electric napkin disposal unit with ceramic insulation, automatic cut-off timer, and emission filter for schools, colleges, public toilets, and offices.
 
 3. WASTE MANAGEMENT & RECYCLING:
-   - Organic Waste Composter (OWC): Fully automated 24-hour waste-to-rich-compost converter for food waste, garden waste, wet organic waste (Capacity: 25kg/day up to 2000kg/day) for residential societies, hotels, canteens, and municipal bodies.
+   - Green Waste Reprocessor: Fully automated 24-hour waste-to-rich-compost converter for food waste, garden waste, wet organic waste (Capacity: 25kg/day up to 2000kg/day) for residential societies, hotels, canteens, and municipal bodies.
    - PET Bottle Shredder / Reverse Vending Machine (RVM): High-speed automated bottle crusher that reduces PET bottle volume by 85%, dispensing discount coupons, cash-back, or loyalty points to encourage plastic recycling.
 
 4. AUTOMATED VENDING MACHINES:
@@ -59,7 +59,7 @@ const SUGGESTED_QUESTIONS = [
   { label: "🏭 Products", query: "Show me the list of all products" },
   { label: "🖥️ Kiosks", query: "Show me all types of Kiosks you manufacture" },
   { label: "🚽 Eco Toilet", query: "Tell me about Electronic Eco Toilet" },
-  { label: "♻️ Composter", query: "Tell me about Organic Waste Composter" },
+  { label: "♻️ Green Waste Reprocessor", query: "Tell me about Green Waste Reprocessor" },
   { label: "🧪 Bio-Digester", query: "Tell me about Bio-Digester" },
   { label: "🥤 RVM Shredder", query: "Tell me about PET Bottle Shredder" },
   { label: "🍫 Vending Machines", query: "Tell me about your Vending Machines" },
@@ -101,7 +101,7 @@ We are an OEM manufacturing company established in 2019 based in Nashik, Maharas
 🌟 **Our Key Solutions & Products:**
 • 🖥️ **Interactive Kiosks**: Computer Kiosks, Ticket Kiosks, Health Kiosks, Water ATM Kiosks, Printing Kiosks, Food Kiosks
 • 🚽 **Smart Sanitation**: Electronic ECO Toilets (e-Toilet) & DRDO Bio-Digester Sewage Systems
-• ♻️ **Waste Management**: 24-Hour Organic Waste Composters (OWC) & PET Bottle Shredders (RVM)
+• ♻️ **Waste Management**: 24-Hour Green Waste Reprocessors & PET Bottle Shredders (RVM)
 • 🍫 **Automated Vending**: Sanitary Napkin Vending Machines & Snack Dispensers
 
 How may I assist you today? Feel free to ask for product specifications, pricing, or company details!`,
@@ -112,7 +112,7 @@ How may I assist you today? Feel free to ask for product specifications, pricing
 🌟 **आमची प्रमुख उत्पादने व सेवा:**
 • 🖥️ **स्मार्ट कियोस्क**: कॉम्प्युटर, तिकीट, हेल्थ, वॉटर एटीएम, प्रिंटिंग आणि फूड कियोस्क
 • 🚽 **स्वच्छता प्रणाली**: स्वयंचलित इलेक्ट्रॉनिक ईको टॉयलेट्स आणि DRDO बायो-डायजेस्टर
-• ♻️ **कचरा व्यवस्थापन**: २४ तासांत खतनिर्मिती करणारे ऑर्गॅनिक वेस्ट कंपोस्टर (OWC) आणि बॉटल श्रेडर्स (RVM)
+• ♻️ **कचरा व्यवस्थापन**: २४ तासांत खतनिर्मिती करणारे Green Waste Reprocessor आणि बॉटल श्रेडर्स (RVM)
 • 🍫 **व्हेंडिंग मशिन्स**: सॅनिटरी नॅपकिन व्हेंडिंग आणि स्नॅक्स व्हेंडिंग मशिन्स
 
 आपल्याला कोणत्याही उत्पादनाची वैशिष्ट्ये, किंमत/कोटेशन किंवा माहिती हवी असल्यास कृपया विचारा!`
@@ -158,7 +158,7 @@ We are an OEM engineering and manufacturing company established in 2019 based in
 🌟 **Our Key Solutions:**
 • 🖥️ **Interactive Kiosks** (Computer, Ticket, Health, Water ATM, Printing, Food)
 • 🚽 **Electronic ECO Toilets (e-Toilet)** & **DRDO Bio-Digesters**
-• ♻️ **Organic Waste Composters (OWC)** & **PET Bottle Shredders (RVM)**
+• ♻️ **Green Waste Reprocessors** & **PET Bottle Shredders (RVM)**
 • 🍫 **Automated Sanitary & Snack Vending Machines**
 
 How can I help you today?`,
@@ -169,7 +169,7 @@ How can I help you today?`,
 🌟 **आमची प्रमुख उत्पादने:**
 • 🖥️ **इंटरॅक्टिव्ह कियोस्क** (कॉम्प्युटर, तिकीट, हेल्थ, वॉटर एटीएम, प्रिंटिंग, फूड)
 • 🚽 **इलेक्ट्रॉनिक ईको टॉयलेट** आणि **DRDO बायो-डायजेस्टर**
-• ♻️ **ऑर्गॅनिक वेस्ट कंपोस्टर** आणि **प्लॅस्टिक बॉटल श्रेडर (RVM)**
+• ♻️ **Green Waste Reprocessor** आणि **प्लॅस्टिक बॉटल श्रेडर (RVM)**
 • 🍫 **स्वयंचलित व्हेंडिंग मशिन्स**
 
 मी आपल्याला कशी मदत करू शकतो?`
@@ -219,7 +219,7 @@ Established in 2019 in Nashik, Maharashtra, **Aarya Innovtech** is an ISO 9001:2
 🌟 **Core Domains:**
 1. **Interactive Kiosks**: Custom touchscreen terminals for e-governance, healthcare, ticketing, and retail.
 2. **Public Sanitation**: Smart automatic e-Toilets and DRDO-approved Bio-Digesters.
-3. **Waste Management**: 24-hour rapid Organic Waste Composters (OWC) & PET bottle shredders.
+3. **Waste Management**: 24-hour rapid Green Waste Reprocessors & PET bottle shredders.
 4. **Vending Automation**: Automated sanitary pad & snack vending dispensers.
 
 📍 **Offices**: Head Office in Panchavati, Nashik | Manufacturing Plant in Ambad MIDC, Nashik.`,
@@ -471,16 +471,16 @@ Please share your specific requirements (Product model, capacity, installation l
     id: "composter",
     weight: 15,
     patterns: [
-      /\b(compost(er|ing)?s?|owc|organic\s*waste|food\s*waste|wet\s*waste)\b/i,
+      /\b(compost(er|ing)?s?|owc|green\s+waste\s+reprocessors?|organic\s*waste|food\s*waste|wet\s*waste)\b/i,
       /कंपोस्टर|कचरा|खत|सेंद्रिय\s*खत|ओला\s*कचरा/i
     ],
-    responseEn: `♻️ **Organic Waste Composter (OWC)**:
+    responseEn: `♻️ **Green Waste Reprocessor**:
 
 • **24-Hour Conversion**: Fully automated machine converting food & organic waste into rich organic compost within 24 hours.
 • **Capacities**: 25 kg/day up to 2000+ kg/day.
 • **Features**: Odorless processing, stainless steel mixing chamber, energy-efficient heating, and low maintenance.
 • **Applications**: Housing societies, hotels, IT parks, canteens, and municipal corporations.`,
-    responseMr: `♻️ **ऑर्गॅनिक वेस्ट कंपोस्टर (OWC)**:
+    responseMr: `♻️ **Green Waste Reprocessor**:
 
 • **२४ तासांत खतनिर्मिती**: ओल्या कचऱ्याचे आणि अन्नाचे २४ तासांत उत्तम सेंद्रिय खतात रूपांतर करणारी स्वयंचलित मशिन.
 • **क्षमता**: दररोज २५ किलो ते २०००+ किलोपर्यंत उपलब्ध.
@@ -617,7 +617,7 @@ We are constantly looking for talented engineers and professionals in:
 You can view real site photographs and video walkthroughs of our live installations on our website:
 • **Interactive Kiosks** deployed at civic centers and colleges.
 • **Electronic ECO Toilets** installed along highways and public gardens.
-• **Organic Waste Composters** in residential townships.
+• **Green Waste Reprocessors** in residential townships.
 
 Visit our **Gallery page** from the main menu or contact us for high-resolution project albums!`,
     responseMr: `📸 **प्रकल्प गॅलरी आणि इन्स्टॉलेशन्स (Gallery)**:
@@ -625,7 +625,7 @@ Visit our **Gallery page** from the main menu or contact us for high-resolution 
 आमच्या उत्पादनांचे प्रत्यक्ष फोटो आणि व्हिडिओ आपण वेबसाइटवरील **Gallery** पेजवर पाहू शकता:
 • स्मार्ट सिटी व महाविद्यालयांमधील **इंटरॅक्टिव्ह कियोस्क**.
 • महामार्ग व उद्यानांमधील **इलेक्ट्रॉनिक ईको टॉयलेट्स**.
-• सोसायट्यांमधील **ऑर्गॅनिक वेस्ट कंपोस्टर्स**.
+• सोसायट्यांमधील **Green Waste Reprocessors**.
 
 अधिक फोटो किंवा प्रोजेक्ट अल्बमसाठी आमच्याशी संपर्क साधा!`
   },
@@ -641,7 +641,7 @@ Visit our **Gallery page** from the main menu or contact us for high-resolution 
 Detailed PDF technical brochures and spec sheets are available for:
 1. 🚽 Electronic ECO Toilet (e-Toilet)
 2. 🧪 DRDO Bio-Digester Sewage System
-3. ♻️ Organic Waste Composter (OWC)
+3. ♻️ Green Waste Reprocessor
 4. 🖥️ Interactive Kiosks Series
 5. 🥤 PET Bottle Shredder (RVM)
 6. 🍫 Automated Vending Machines
@@ -652,7 +652,7 @@ Detailed PDF technical brochures and spec sheets are available for:
 सर्व उत्पादनांचे सविस्तर टेक्निकल पीडीएफ ब्रोशर्स उपलब्ध आहेत:
 १. 🚽 इलेक्ट्रॉनिक ईको टॉयलेट (e-Toilet)
 २. 🧪 डीआरडीओ बायो-डायजेस्टर
-३. ♻️ ऑर्गॅनिक वेस्ट कंपोस्टर (OWC)
+३. ♻️ Green Waste Reprocessor
 ४. 🖥️ सर्व स्मार्ट कियोस्क सिरीज
 ५. 🥤 पीईटी बॉटल श्रेडर (RVM)
 ६. 🍫 स्वयंचलित व्हेंडिंग मशिन्स
@@ -669,7 +669,7 @@ Detailed PDF technical brochures and spec sheets are available for:
     responseEn: `🏭 **Aarya Innovtech - Complete Product Range**:
 
 1. 🚽 **Sanitation**: Electronic ECO Toilets, Bio-Digester Systems, Sanitary Pad Incinerators.
-2. ♻️ **Waste Management**: Organic Waste Composters (OWC), PET Bottle Shredders / RVM.
+2. ♻️ **Waste Management**: Green Waste Reprocessors, PET Bottle Shredders / RVM.
 3. 🖥️ **Interactive Kiosks**: Computer Kiosks, Ticket Kiosks, Health Kiosks, Water ATM Kiosks, Printing Kiosks, Food Kiosks.
 4. 🍫 **Automated Vending**: Sanitary Napkin Vending Machines, Food & Beverage Vending Machines.
 
@@ -677,7 +677,7 @@ Detailed PDF technical brochures and spec sheets are available for:
     responseMr: `🏭 **आर्या इनोव्हटेक - सर्व उत्पादने (All Products)**:
 
 1. 🚽 **स्वच्छता उत्पादने**: इलेक्ट्रॉनिक ईको टॉयलेट्स, बायो-डायजेस्टर, सॅनिटरी पॅड इन्सिनरेटर.
-2. ♻️ **कचरा व्यवस्थापन**: ऑर्गॅनिक वेस्ट कंपोस्टर (OWC), पीईटी बॉटल श्रेडर (RVM).
+2. ♻️ **कचरा व्यवस्थापन**: Green Waste Reprocessor, पीईटी बॉटल श्रेडर (RVM).
 3. 🖥️ **स्मार्ट कियोस्क**: कॉम्प्युटर, तिकीट, हेल्थ, वॉटर एटीएम, प्रिंटिंग आणि फूड कियोस्क.
 4. 🍫 **व्हेंडिंग मशिन्स**: सॅनिटरी नॅपकिन व्हेंडिंग, स्नॅक्स व फूड व्हेंडिंग मशिन्स.
 

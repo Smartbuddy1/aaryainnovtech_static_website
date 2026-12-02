@@ -328,9 +328,9 @@ const products = [
     features: ["No sewerage network or STP", "Pathogen reduction above 99%", "No de-sludging or moving parts"],
   },
   {
-    title: "Organic Waste Composter",
+    title: "Green Waste Reprocessor",
     short: "Composting machine that converts biodegradable waste into high quality organic compost within 24-36 hours.",
-    text: "Organic Waste Composter uses geared motor mixing and churning plus high-speed crushing to break down biodegradable waste into compost in one compact machine.",
+    text: "Green Waste Reprocessor uses geared motor mixing and churning plus high-speed crushing to break down biodegradable waste into compost in one compact machine.",
     icon: Leaf,
     tag: "Composting",
     accent: "lime",
@@ -2350,7 +2350,7 @@ function App() {
                           </div>
                           <div>
                             <Star size={23} />
-                            <p><strong>Hygiene sector range</strong><span>E2T, BDT, composter, RVM and kiosks</span></p>
+                            <p><strong>Hygiene sector range</strong><span>E2T, BDT, Green Waste Reprocessor, RVM and kiosks</span></p>
                           </div>
                           <div>
                             <Factory size={23} />
@@ -2379,7 +2379,7 @@ function App() {
                             </p>
                             <p>
                               The product range covers Electronic ECO Toilet, Bio-Digester, Organic Waste
-                              Composter, PET Bottle Shredder, Computer Kiosk, and Vending Machines.
+                              Green Waste Reprocessor, PET Bottle Shredder, Computer Kiosk, and Vending Machines.
                             </p>
                             <div className="about-points">
                               <div><BadgeCheck size={21} /><span><strong>Public-use systems</strong>Designed for highways, malls, airports, railway stations, tourist places, and Smart City locations</span></div>
