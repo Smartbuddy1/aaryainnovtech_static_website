@@ -5,25 +5,31 @@ import { siteOrigin } from '../searchPages.js';
 const SEO = ({ title, description, canonical, product, noindex, type = 'website', image }) => {
   const fullTitle = `${title} | Aarya Innovtech`;
   const url = canonical;
-  const manufacturer = {
+  const organization = {
     '@type': 'Organization',
     '@id': siteOrigin + '/#organization',
     name: 'Aarya Innovtech Pvt. Ltd.',
     url: siteOrigin + '/',
+    logo: siteOrigin + '/images/aarya-innovtech-logo-640.png',
   };
+  // These catalogue pages request a quote and publish no priced offer or customer rating/review.
   const entity = product ? {
-    '@type': 'Product',
-    '@id': url + '#product',
+    '@type': 'ItemPage',
+    '@id': url + '#webpage',
     url,
     name: product.title,
     description: product.summary,
     image,
-    manufacturer,
-    ...(product.slug === 'electronic-eco-toilet' && {
-      brand: { '@type': 'Brand', name: 'Smart Buddy', alternateName: 'SmartBuddy' },
-      model: 'E2T',
-    }),
-  } : { ...manufacturer, logo: siteOrigin + '/images/aarya-innovtech-logo-640.png' };
+    publisher: organization,
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteOrigin + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: siteOrigin + '/#products' },
+        { '@type': 'ListItem', position: 3, name: product.title, item: url },
+      ],
+    },
+  } : organization;
 
   return (
     <Helmet>
