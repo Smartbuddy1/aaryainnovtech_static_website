@@ -52,6 +52,31 @@
       "source": "/video_gallery.php",
       "destination": "/gallery",
       "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/career",
+      "permanent": true
+    },
+    {
+      "source": "/products/portable-frp-toilet",
+      "destination": "/products/portable-toilet",
+      "permanent": true
+    },
+    {
+      "source": "/pet_bottle_shredder.php",
+      "destination": "/products/pet-bottle-shredder",
+      "permanent": true
+    },
+    {
+      "source": "/vending_machines.php",
+      "destination": "/products/vending-machines",
+      "permanent": true
     }
   ],
   "headers": [
@@ -95,10 +120,6 @@
       ]
     }
   ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "cleanUrls": true,
+  "trailingSlash": false
 }

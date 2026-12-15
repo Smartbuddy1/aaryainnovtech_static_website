@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { productPages, productPageList } from "./productPages.js";
 import { deduplicateImages } from "./utils/galleryUtils.js";
+import SiteLink from "./components/SiteLink.jsx";
 
 const infoIcons = {
   features: Settings,
@@ -128,11 +129,11 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
     <div className="product-category-page">
       <section className="product-category-breadcrumb">
         <div className="container">
-          <button type="button" onClick={() => onNavigateHome("home")}>
+          <SiteLink href="/" onNavigate={() => onNavigateHome("home")}>
             <Home size={14} /> Home
-          </button>
+          </SiteLink>
           <ChevronRight size={14} />
-          <button type="button" onClick={() => onNavigateHome("products")}>Products</button>
+          <SiteLink href="/#products" onNavigate={() => onNavigateHome("products")}>Products</SiteLink>
           <ChevronRight size={14} />
           <span>{product.title}</span>
         </div>
@@ -179,13 +180,13 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
                   <Download size={17} /> Download Brochure
                 </a>
               )}
-              <button
+              <SiteLink
                 className={`button ${product.slug === "electronic-eco-toilet" ? "outline-dark" : "primary"}`}
-                type="button"
-                onClick={() => onNavigateHome("contact")}
+                href="/contact"
+                onNavigate={() => onNavigateHome("contact")}
               >
-                Enquire Now
-              </button>
+                Get a Quote
+              </SiteLink>
               {hasModels && (
                 <button
                   className="button outline-dark"
@@ -218,6 +219,37 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
           })}
         </div>
       </section>
+
+      {product.slug === "electronic-eco-toilet" && (
+        <section className="product-category-info">
+          <div className="container product-category-info-grid">
+            <article className="product-category-info-card">
+              <div>
+                <h2>Smart Buddy E2T model options</h2>
+                <ul>{product.specifications.filter(spec => spec.label === "Toilet Model").map(spec => <li key={spec.value}>{spec.value}</li>)}</ul>
+                <p>For a quotation, share your installation location, number of units and preferred entry method.</p>
+                <a href="/contact">Request an electronic toilet quote</a>
+              </div>
+            </article>
+            <figure className="installation-example">
+              <img src="/new%20images/11-eco-toilet-ranchi-twin-1200x800.jpg" alt="Twin electronic eco toilet installation in Ranchi" width="1200" height="800" loading="lazy" />
+              <figcaption>Smart Buddy electronic eco toilet installation in Ranchi, Jharkhand.</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
+
+      {product.slug === "computer-kiosk" && (
+        <section className="product-category-info">
+          <div className="container">
+            <h2>Self-service kiosk types</h2>
+            <ul>{product.subItems.filter(item => item.slug !== product.slug).map(item => (
+              <li key={item.slug}><SiteLink href={`/products/${item.slug}`} onNavigate={() => onNavigateProduct(item.slug)}>{item.title}</SiteLink></li>
+            ))}</ul>
+            <a href="/oem-manufacturing">OEM manufacturing in Nashik</a>
+          </div>
+        </section>
+      )}
 
       {hasModels && (
         <dialog ref={modelsDialogRef} className="product-models-dialog" aria-labelledby={modelsTitleId}>
@@ -260,11 +292,11 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
           </div>
           <div className="product-category-more-grid">
             {otherProducts.map((item) => (
-              <button type="button" onClick={() => onNavigateProduct(item.slug)} key={item.slug}>
+              <SiteLink href={`/products/${item.slug}`} onNavigate={() => onNavigateProduct(item.slug)} key={item.slug}>
                 <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
                 <span>{item.subtitle}</span>
                 <strong>{item.title}</strong>
-              </button>
+              </SiteLink>
             ))}
           </div>
         </div>

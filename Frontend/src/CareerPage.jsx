@@ -490,8 +490,9 @@ function CareerPage({ onNavigateHome }) {
             </div>
 
             {/* Bottom Section: Direct Apply Form */}
+            <noscript><p>Enable JavaScript to submit your application or <a href="/contact">contact the Nashik office</a>.</p></noscript>
             {isFormVisible && (
-              <form className="career-application-form" id="career-apply-form" ref={formRef} onSubmit={handleSubmit}>
+              <form method="post" className="career-application-form" id="career-apply-form" ref={formRef} onSubmit={handleSubmit}>
               <div className="form-trap" aria-hidden="true">
                 <label htmlFor="career-company-website">Company website</label>
                 <input id="career-company-website" name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" />

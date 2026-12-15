@@ -1,6 +1,10 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import SEO from "./components/SEO.jsx";
+import SiteLink from "./components/SiteLink.jsx";
+import ZoomablePhoto from "./components/ZoomablePhoto.jsx";
+import { getPageDetails } from "./searchPages.js";
+import OemPage from "./OemPage.jsx";
 import {
   ArrowRight,
   ArrowUp,
@@ -230,17 +234,9 @@ const productImage = (file) => `/media/products/product-page-images/${file}`;
 
 const heroSlides = [
   {
-    eyebrow: "Original Equipment Manufacturer",
-    title: "Ideas engineered into reality.",
-    text: (
-      <>
-        Aarya Innovtech manufactures special purpose machines<br />
-        for the hygiene sector, including public sanitation,<br />
-        waste treatment, recycling, kiosks, and hygiene-support systems.<br />
-        Built for public spaces and institutions,<br />
-        our solutions combine practical engineering with dependable daily performance.
-      </>
-    ),
+    eyebrow: "Public toilet manufacturer in Nashik",
+    title: "Smart Buddy E2T Electronic Eco Toilets",
+    text: "Aarya Innovtech manufactures self-cleaning public toilets in Nashik, Maharashtra. Explore Smart Buddy E2T models for municipal and institutional sites, with automatic flushing and a choice of entry controls.",
     image: newImage("11-eco-toilet-ranchi-twin-1200x800.jpg"),
   },
   {
@@ -268,7 +264,6 @@ const heroSlides = [
     image: newImage("01-bio-toilet-exterior-orange-1200x800.jpg"),
   },
 ];
-
 
 
 const newArrivalProduct = {
@@ -303,7 +298,7 @@ const newArrivalProduct = {
 
 const products = [
   {
-    title: "Electronic ECO Toilet",
+    title: "Smart Buddy E2T Electronic Eco Toilet",
     short: "Maintainable public toilets with automatic flushing, pre-flush, floor and wall cleaning, backup, and controlled entry.",
     text: "Electronic ECO Toilets are maintainable public toilets with self-cleaning mechanisms, automatic flushing, automatic pre-flush, power and water backup, IoT monitoring, surveillance, and women-friendly hygiene options.",
     icon: Droplets,
@@ -316,6 +311,18 @@ const products = [
     features: ["Water saving", "Floor hygiene with pressurized cleaning", "IoT monitoring and SMS intimation"],
   },
   {
+    title: "Organic Waste Composter",
+    short: "Composting machine that converts biodegradable waste into high quality organic compost within 24-36 hours.",
+    text: "Green Waste Reprocessor uses geared motor mixing and churning plus high-speed crushing to break down biodegradable waste into compost in one compact machine.",
+    icon: Leaf,
+    tag: "Composting",
+    accent: "lime",
+    image: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
+    thumb: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
+    pageSlug: "organic-waste-composter",
+    features: ["25 to 2000 kg/day models", "No noise, no odor and no maintenance", "In-built temperature management"],
+  },
+  {
     title: "Bio-Digester",
     short: "On-site waste treatment using anaerobic bio-digestion technology and a specially designed Bio-Digester Tank.",
     text: "Bio-Digester uses Anaerobic Microbial Inoculum and a Bio-Digester Tank to treat human waste into water, carbon dioxide, methane, and safe liquid effluent without sewerage network or STP dependency.",
@@ -326,18 +333,6 @@ const products = [
     thumb: productImage("bio-digester-new-thumb-product-1000x600.webp"),
     pageSlug: "bio-digester",
     features: ["No sewerage network or STP", "Pathogen reduction above 99%", "No de-sludging or moving parts"],
-  },
-  {
-    title: "Green Waste Reprocessor",
-    short: "Composting machine that converts biodegradable waste into high quality organic compost within 24-36 hours.",
-    text: "Green Waste Reprocessor uses geared motor mixing and churning plus high-speed crushing to break down biodegradable waste into compost in one compact machine.",
-    icon: Leaf,
-    tag: "Composting",
-    accent: "lime",
-    image: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
-    thumb: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
-    pageSlug: "organic-waste-composter",
-    features: ["25 to 2000 kg/day models", "No noise, no odor and no maintenance", "In-built temperature management"],
   },
   {
     title: "PET Bottle Shredder / RVM",
@@ -912,22 +907,9 @@ const getRoutePath = () => {
   return window.location.pathname || "/";
 };
 
-const getRouteState = () => {
-  const routePath = getRoutePath();
-  const productMatch = routePath.match(/^\/products\/([^/?#]+)/);
-  const productSlug = productMatch ? decodeURIComponent(productMatch[1]) : null;
-
-  return {
-    productSlug: productSlug && productPages[productSlug] ? productSlug : null,
-    clientPage: /^\/clients\/?$/.test(routePath),
-    aboutPage: /^\/about\/?$/.test(routePath),
-    achievementPage: /^\/achievements\/?$/.test(routePath),
-    careerPage: /^\/careers?\/?$/.test(routePath),
-    galleryPage: /^\/gallery\/?$/.test(routePath),
-    contactPage: /^\/contact\/?$/.test(routePath),
-    newArrivalsPage: /^\/new-arrivals\/?$/.test(routePath),
-    privacyPolicyPage: /^\/privacy-policy\/?$/.test(routePath),
-  };
+const normalizePath = (path) => {
+  const clean = path.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  return clean === "/careers" ? "/career" : clean;
 };
 
 function RouteFallback() {
@@ -1121,19 +1103,21 @@ function NewArrivalsPage({ onNavigateHome }) {
   );
 }
 
-function App() {
+function App({ initialPath } = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productMenuOpen, setProductMenuOpen] = useState(false);
   const [activeSubMenu, setActiveSubMenu] = useState(null);
-  const [activeProductSlug, setActiveProductSlug] = useState(() => getRouteState().productSlug);
-  const [activeClientPage, setActiveClientPage] = useState(() => getRouteState().clientPage);
-  const [activeAboutPage, setActiveAboutPage] = useState(() => getRouteState().aboutPage);
-  const [activeAchievementPage, setActiveAchievementPage] = useState(() => getRouteState().achievementPage);
-  const [activeCareerPage, setActiveCareerPage] = useState(() => getRouteState().careerPage);
-  const [activeGalleryPage, setActiveGalleryPage] = useState(() => getRouteState().galleryPage);
-  const [activeContactPage, setActiveContactPage] = useState(() => getRouteState().contactPage);
-  const [activeNewArrivalsPage, setActiveNewArrivalsPage] = useState(() => getRouteState().newArrivalsPage);
-  const [activePrivacyPolicyPage, setActivePrivacyPolicyPage] = useState(() => getRouteState().privacyPolicyPage);
+  const [pagePath, setPagePath] = useState(() => normalizePath(initialPath ?? getRoutePath()));
+  const activeProductSlug = pagePath.startsWith("/products/") ? pagePath.slice("/products/".length) : null;
+  const activeClientPage = pagePath === "/clients";
+  const activeAboutPage = pagePath === "/about";
+  const activeAchievementPage = pagePath === "/achievements";
+  const activeCareerPage = pagePath === "/career";
+  const activeGalleryPage = pagePath === "/gallery";
+  const activeContactPage = pagePath === "/contact";
+  const activeNewArrivalsPage = pagePath === "/new-arrivals";
+  const activePrivacyPolicyPage = pagePath === "/privacy-policy";
+  const activeOemPage = pagePath === "/oem-manufacturing";
   const [heroIndex, setHeroIndex] = useState(0);
   const [featuredImageIndex, setFeaturedImageIndex] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -1162,8 +1146,8 @@ function App() {
   const mediaModalRef = useRef(null);
   const statsGridRef = useRef(null);
   const mailResetTimerRef = useRef(null);
-  const pendingScrollSectionRef = useRef(null);
-  const activeProductPage = activeProductSlug ? productPages[activeProductSlug] : null;
+  const pendingScrollSectionRef = useRef(typeof window !== "undefined" && window.location.hash === "#products" ? "products" : null);
+  const activeProductPage = Object.hasOwn(productPages, activeProductSlug) ? productPages[activeProductSlug] : null;
   const activeFeaturedIndex = featuredImageIndex % heroCarouselProducts.length;
   const featuredProduct = heroCarouselProducts[activeFeaturedIndex] ?? products[0];
   const featuredProductImage = featuredProduct.heroImage || featuredProduct.image;
@@ -1171,38 +1155,10 @@ function App() {
     () => galleryItems.filter((item) => activeGalleryFilter === "All" || item.category === activeGalleryFilter),
     [activeGalleryFilter],
   );
-  const currentPageKey = activeProductPage
-    ? `product-${activeProductSlug}`
-    : activeClientPage
-      ? "clients"
-      : activeAboutPage
-        ? "about"
-        : activeAchievementPage
-          ? "achievements"
-          : activeCareerPage
-            ? "career"
-            : activeGalleryPage
-              ? "gallery"
-              : activeContactPage
-                ? "contact"
-                : activeNewArrivalsPage
-                  ? "new-arrivals"
-                  : activePrivacyPolicyPage
-                    ? "privacy-policy"
-                    : "home";
-  const motionInitial = prefersReducedMotion ? false : "hidden";
-  const homeIntroState = introReady || prefersReducedMotion ? "visible" : "hidden";
-  const hasStandalonePage = Boolean(
-    activeProductPage ||
-    activeClientPage ||
-    activeAboutPage ||
-    activeAchievementPage ||
-    activeCareerPage ||
-    activeGalleryPage ||
-    activeContactPage ||
-    activeNewArrivalsPage ||
-    activePrivacyPolicyPage,
-  );
+  const currentPageKey = pagePath;
+  const motionInitial = prefersReducedMotion || initialPath ? false : "hidden";
+  const homeIntroState = initialPath || introReady || prefersReducedMotion ? "visible" : "hidden";
+  const hasStandalonePage = pagePath !== "/";
   const isNavSectionActive = (section) => {
     if (section === "about") return activeAboutPage;
     if (section === "achievements") return activeAchievementPage;
@@ -1225,21 +1181,12 @@ function App() {
     setNavHidden(nextHidden);
   }, []);
 
-  const applyRouteState = () => {
-    const routeState = getRouteState();
-    setActiveProductSlug(routeState.productSlug);
-    setActiveClientPage(routeState.clientPage);
-    setActiveAboutPage(routeState.aboutPage);
-    setActiveAchievementPage(routeState.achievementPage);
-    setActiveCareerPage(routeState.careerPage);
-    setActiveGalleryPage(routeState.galleryPage);
-    setActiveContactPage(routeState.contactPage);
-    setActiveNewArrivalsPage(routeState.newArrivalsPage);
-    setActivePrivacyPolicyPage(routeState.privacyPolicyPage);
+  const applyRouteState = useCallback(() => {
+    setPagePath(normalizePath(getRoutePath()));
     setMenuOpen(false);
     setProductMenuOpen(false);
     setActiveSubMenu(null);
-  };
+  }, []);
 
   const navigateToRoute = (routePath) => {
     const nextPath = routePath || "/";
@@ -1343,15 +1290,7 @@ function App() {
   useEffect(() => {
     if (
       prefersReducedMotion ||
-      activeProductSlug ||
-      activeClientPage ||
-      activeAboutPage ||
-      activeAchievementPage ||
-      activeCareerPage ||
-      activeGalleryPage ||
-      activeContactPage ||
-      activeNewArrivalsPage ||
-      activePrivacyPolicyPage ||
+      hasStandalonePage ||
       !introReady
     ) {
       return undefined;
@@ -1361,20 +1300,12 @@ function App() {
       setHeroIndex((current) => (current + 1) % heroSlides.length);
     }, 10000);
     return () => window.clearInterval(timer);
-  }, [activeAboutPage, activeAchievementPage, activeCareerPage, activeClientPage, activeContactPage, activeGalleryPage, activeNewArrivalsPage, activePrivacyPolicyPage, activeProductSlug, introReady, prefersReducedMotion]);
+  }, [pagePath, introReady, prefersReducedMotion]);
 
   useEffect(() => {
     if (
       prefersReducedMotion ||
-      activeProductSlug ||
-      activeClientPage ||
-      activeAboutPage ||
-      activeAchievementPage ||
-      activeCareerPage ||
-      activeGalleryPage ||
-      activeContactPage ||
-      activeNewArrivalsPage ||
-      activePrivacyPolicyPage ||
+      hasStandalonePage ||
       !introReady
     ) {
       return undefined;
@@ -1385,7 +1316,7 @@ function App() {
       setFeaturedImageIndex((current) => (current + 1) % heroCarouselProducts.length);
     }, 4300);
     return () => window.clearInterval(timer);
-  }, [activeAboutPage, activeAchievementPage, activeCareerPage, activeClientPage, activeContactPage, activeGalleryPage, activeNewArrivalsPage, activePrivacyPolicyPage, activeProductSlug, introReady, prefersReducedMotion]);
+  }, [pagePath, introReady, prefersReducedMotion]);
 
   useEffect(() => {
     let ticking = false;
@@ -1422,7 +1353,7 @@ function App() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [activeProductSlug, activeClientPage, activeAboutPage, activeAchievementPage, activeCareerPage, activeGalleryPage, activeContactPage, activeNewArrivalsPage, activePrivacyPolicyPage, menuOpen, productMenuOpen, setNavHiddenIfChanged, setScrolledIfChanged]);
+  }, [pagePath, menuOpen, productMenuOpen, setNavHiddenIfChanged, setScrolledIfChanged]);
 
   useEffect(() => {
     setNavHiddenIfChanged(false);
@@ -1443,7 +1374,7 @@ function App() {
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [activeProductSlug, activeClientPage, activeAboutPage, activeAchievementPage, activeCareerPage, activeGalleryPage, activeContactPage, activeNewArrivalsPage, activePrivacyPolicyPage]);
+  }, [pagePath]);
 
   useEffect(() => {
     const getRevealElements = () => Array.from(document.querySelectorAll("[data-reveal]"));
@@ -1503,7 +1434,7 @@ function App() {
       fallbackTimers.forEach((timer) => window.clearTimeout(timer));
       observer.disconnect();
     };
-  }, [activeProductSlug, activeClientPage, activeAboutPage, activeAchievementPage, activeCareerPage, activeGalleryPage, activeContactPage, activeNewArrivalsPage, activePrivacyPolicyPage, activeGalleryFilter]);
+  }, [pagePath, activeGalleryFilter]);
 
   useEffect(() => {
     if (!statsGridRef.current || statsActive) return undefined;
@@ -1520,32 +1451,16 @@ function App() {
 
     observer.observe(statsGridRef.current);
     return () => observer.disconnect();
-  }, [activeAboutPage, activeAchievementPage, activeCareerPage, activeClientPage, activeContactPage, activeGalleryPage, activeNewArrivalsPage, activePrivacyPolicyPage, activeProductPage, statsActive]);
+  }, [pagePath, statsActive]);
 
   useEffect(() => {
-    const syncRoute = () => {
-      const routeState = getRouteState();
-      setActiveProductSlug(routeState.productSlug);
-      setActiveClientPage(routeState.clientPage);
-      setActiveAboutPage(routeState.aboutPage);
-      setActiveAchievementPage(routeState.achievementPage);
-      setActiveCareerPage(routeState.careerPage);
-      setActiveGalleryPage(routeState.galleryPage);
-      setActiveContactPage(routeState.contactPage);
-      setActiveNewArrivalsPage(routeState.newArrivalsPage);
-      setActivePrivacyPolicyPage(routeState.privacyPolicyPage);
-      setMenuOpen(false);
-      setProductMenuOpen(false);
-      setActiveSubMenu(null);
-    };
-
-    window.addEventListener("hashchange", syncRoute);
-    window.addEventListener("popstate", syncRoute);
+    window.addEventListener("hashchange", applyRouteState);
+    window.addEventListener("popstate", applyRouteState);
     return () => {
-      window.removeEventListener("hashchange", syncRoute);
-      window.removeEventListener("popstate", syncRoute);
+      window.removeEventListener("hashchange", applyRouteState);
+      window.removeEventListener("popstate", applyRouteState);
     };
-  }, []);
+  }, [applyRouteState]);
 
   useEffect(() => {
     if (pendingScrollSectionRef.current) {
@@ -1564,8 +1479,7 @@ function App() {
     }
 
     window.scrollTo({ top: 0, behavior: "auto" });
-  }, [activeProductPage, activeClientPage, activeAboutPage, activeAchievementPage, activeCareerPage,
-    activeGalleryPage, activeContactPage, activeNewArrivalsPage, activePrivacyPolicyPage]);
+  }, [pagePath]);
 
   useEffect(() => {
     const activeModal = selectedMedia ? mediaModalRef.current : selectedProduct ? productModalRef.current : null;
@@ -1733,12 +1647,6 @@ function App() {
     preloadRouteBundle("about");
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveAchievementPage(false);
-    setActiveCareerPage(false);
-    setActiveGalleryPage(false);
-    setActiveContactPage(false);
-    setActiveNewArrivalsPage(false);
-    setActivePrivacyPolicyPage(false);
 
     if (activeAboutPage) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1752,13 +1660,6 @@ function App() {
     preloadRouteBundle("clients");
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveAboutPage(false);
-    setActiveAchievementPage(false);
-    setActiveCareerPage(false);
-    setActiveGalleryPage(false);
-    setActiveContactPage(false);
-    setActiveNewArrivalsPage(false);
-    setActivePrivacyPolicyPage(false);
 
     if (activeClientPage) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1772,13 +1673,6 @@ function App() {
     preloadRouteBundle("achievements");
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveAboutPage(false);
-    setActiveClientPage(false);
-    setActiveCareerPage(false);
-    setActiveGalleryPage(false);
-    setActiveContactPage(false);
-    setActiveNewArrivalsPage(false);
-    setActivePrivacyPolicyPage(false);
 
     if (activeAchievementPage) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1792,13 +1686,6 @@ function App() {
     preloadRouteBundle("career");
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveClientPage(false);
-    setActiveAboutPage(false);
-    setActiveAchievementPage(false);
-    setActiveGalleryPage(false);
-    setActiveContactPage(false);
-    setActiveNewArrivalsPage(false);
-    setActivePrivacyPolicyPage(false);
 
     if (activeCareerPage) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1812,13 +1699,6 @@ function App() {
     preloadRouteBundle("gallery");
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveAboutPage(false);
-    setActiveClientPage(false);
-    setActiveAchievementPage(false);
-    setActiveCareerPage(false);
-    setActiveContactPage(false);
-    setActiveNewArrivalsPage(false);
-    setActivePrivacyPolicyPage(false);
 
     if (activeGalleryPage) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1833,14 +1713,6 @@ function App() {
     scheduleIdleTask(() => preloadRouteBundle("map"), 1800);
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveProductSlug(null);
-    setActiveClientPage(false);
-    setActiveAboutPage(false);
-    setActiveAchievementPage(false);
-    setActiveCareerPage(false);
-    setActiveGalleryPage(false);
-    setActiveNewArrivalsPage(false);
-    setActivePrivacyPolicyPage(false);
 
     if (activeContactPage) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1854,14 +1726,7 @@ function App() {
     preloadRouteBundle("product");
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveClientPage(false);
-    setActiveAboutPage(false);
-    setActiveAchievementPage(false);
-    setActiveCareerPage(false);
-    setActiveGalleryPage(false);
-    setActiveContactPage(false);
-    setActiveNewArrivalsPage(false);
-    setActivePrivacyPolicyPage(false);
+
     if (activeProductSlug === slug) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -1873,14 +1738,6 @@ function App() {
     preloadHomeAssets();
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveProductSlug(null);
-    setActiveClientPage(false);
-    setActiveAboutPage(false);
-    setActiveAchievementPage(false);
-    setActiveCareerPage(false);
-    setActiveGalleryPage(false);
-    setActiveContactPage(false);
-    setActivePrivacyPolicyPage(false);
 
     if (activeNewArrivalsPage) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1894,14 +1751,6 @@ function App() {
     preloadRouteBundle("privacy-policy");
     setMenuOpen(false);
     setProductMenuOpen(false);
-    setActiveProductSlug(null);
-    setActiveClientPage(false);
-    setActiveAboutPage(false);
-    setActiveAchievementPage(false);
-    setActiveCareerPage(false);
-    setActiveGalleryPage(false);
-    setActiveContactPage(false);
-    setActiveNewArrivalsPage(false);
 
     if (activePrivacyPolicyPage) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1970,25 +1819,13 @@ function App() {
     }
   };
 
-  const getSEOProps = () => {
-    if (activeProductPage) return { title: activeProductPage.title, description: activeProductPage.short };
-    if (activeClientPage) return { title: "Clients", description: "Trusted by public-sector and institutional organizations." };
-    if (activeAboutPage) return { title: "About", description: "Learn more about Aarya Innovtech." };
-    if (activeAchievementPage) return { title: "Achievements", description: "Our awards and recognitions." };
-    if (activeCareerPage) return { title: "Careers", description: "Join our team." };
-    if (activeGalleryPage) return { title: "Gallery", description: "Photos and videos of our installations." };
-    if (activeContactPage) return { title: "Contact", description: "Get in touch with Aarya Innovtech." };
-    if (activeNewArrivalsPage) return { title: "New Arrivals", description: "Check out our latest product arrivals." };
-    if (activePrivacyPolicyPage) return { title: "Privacy Policy", description: "Our privacy policy." };
-    return { title: "Eco Hygiene & Waste Management Solutions", description: "Aarya Innovtech manufactures eco-friendly hygiene, sanitation, recycling, kiosk, and waste-management solutions." };
-  };
-  const seoProps = getSEOProps();
+  const seoProps = getPageDetails(pagePath, activeProductPage);
 
   return (
     <LazyMotion features={domAnimation}>
       <>
         <SEO {...seoProps} />
-        {loaderVisible ? (
+        {loaderVisible && !initialPath ? (
           <div className={`site-loader ${siteLoading ? "" : "is-hidden"}`} role="status" aria-label="Loading Aarya Innovtech website">
             <div className="site-loader-panel">
               <div className="site-loader-logo-card" aria-hidden="true">
@@ -2010,7 +1847,7 @@ function App() {
           </div>
         ) : null}
         <m.header
-          className={`site-header ${scrolled || activeAboutPage || activeCareerPage || activeContactPage || activeNewArrivalsPage || activePrivacyPolicyPage ? "is-scrolled" : ""} ${navHidden ? "is-hidden" : ""}`}
+          className={`site-header ${scrolled || activeOemPage || activeAboutPage || activeCareerPage || activeContactPage || activeNewArrivalsPage || activePrivacyPolicyPage ? "is-scrolled" : ""} ${navHidden ? "is-hidden" : ""}`}
           variants={navbarVariants}
           initial={motionInitial}
           animate={navHidden ? "autoHidden" : "visible"}
@@ -2025,28 +1862,28 @@ function App() {
               id="primary-navigation"
             >
               {navLinks.slice(0, 1).map(([label, section]) => (
-                <button
+                <SiteLink href={section === "home" ? "/" : `/${section}`}
                   className={isNavSectionActive(section) ? "is-active" : ""}
-                  onClick={() => scrollToSection(section)}
+                  onNavigate={() => scrollToSection(section)}
                   onMouseEnter={() => preloadSectionResources(section)}
                   onFocus={() => preloadSectionResources(section)}
                   aria-current={isNavSectionActive(section) ? "page" : undefined}
                   key={section}
                 >
                   {label}
-                </button>
+                </SiteLink>
               ))}
               {navLinks.slice(1, 2).map(([label, section]) => (
-                <button
+                <SiteLink href={section === "home" ? "/" : `/${section}`}
                   className={isNavSectionActive(section) ? "is-active" : ""}
-                  onClick={() => scrollToSection(section)}
+                  onNavigate={() => scrollToSection(section)}
                   onMouseEnter={() => preloadSectionResources(section)}
                   onFocus={() => preloadSectionResources(section)}
                   aria-current={isNavSectionActive(section) ? "page" : undefined}
                   key={section}
                 >
                   {label}
-                </button>
+                </SiteLink>
               ))}
               <div
                 className={`nav-product ${productMenuOpen ? "is-open" : ""}`}
@@ -2072,53 +1909,25 @@ function App() {
                 >
                   {productPageList.map((product) => (
                     <div key={product.slug} className={`nav-product-item-wrapper ${product.subItems ? 'has-sub-menu' : ''}`}>
-                      <button
-                        className={`${activeProductSlug === product.slug ? "is-active" : ""} ${activeSubMenu === product.slug ? "sub-active" : ""}`}
-                        type="button"
-                        onClick={(e) => {
-                          if (product.subItems) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            setActiveSubMenu((curr) => (curr === product.slug ? null : product.slug));
-                          } else {
-                            navigateToProduct(product.slug);
-                            setProductMenuOpen(false);
-                            setActiveSubMenu(null);
-                            productMenuButtonRef.current?.focus();
-                          }
-                        }}
-                        onMouseEnter={() => preloadRouteBundle("product")}
-                        onFocus={() => preloadRouteBundle("product")}
-                        aria-expanded={product.subItems ? activeSubMenu === product.slug : undefined}
-                      >
-                        <span>{product.navLabel}</span>
-                        {product.subItems ? (
-                          <ChevronRight
-                            size={14}
-                            style={{
-                              transform: activeSubMenu === product.slug ? "rotate(90deg)" : "none",
-                              transition: "transform 0.2s ease",
-                            }}
-                          />
-                        ) : (
-                          <ArrowRight size={14} />
-                        )}
-                      </button>
+                      {product.subItems ? (
+                        <button type="button" className={activeSubMenu === product.slug ? "sub-active" : ""} aria-expanded={activeSubMenu === product.slug}
+                          onClick={() => setActiveSubMenu(curr => curr === product.slug ? null : product.slug)}>
+                          <span>{product.navLabel}</span><ChevronRight size={14} />
+                        </button>
+                      ) : (
+                        <SiteLink href={`/products/${product.slug}`}
+                          className={activeProductSlug === product.slug ? "is-active" : ""}
+                          onMouseEnter={() => preloadRouteBundle("product")} onFocus={() => preloadRouteBundle("product")}
+                          onNavigate={() => { navigateToProduct(product.slug); productMenuButtonRef.current?.focus(); }}>
+                          <span>{product.navLabel}</span><ArrowRight size={14} />
+                        </SiteLink>
+                      )}
                       {product.subItems && (
                         <div className={`nav-sub-dropdown ${activeSubMenu === product.slug ? "is-open" : ""}`}>
                           {product.subItems.map((sub) => (
-                            <button
-                              key={sub.title}
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                navigateToProduct(sub.slug);
-                                setProductMenuOpen(false);
-                                setActiveSubMenu(null);
-                              }}
-                            >
+                            <SiteLink key={sub.slug} href={`/products/${sub.slug}`} onNavigate={() => navigateToProduct(sub.slug)}>
                               {sub.title}
-                            </button>
+                            </SiteLink>
                           ))}
                         </div>
                       )}
@@ -2127,16 +1936,16 @@ function App() {
                 </div>
               </div>
               {navLinks.slice(2).map(([label, section]) => (
-                <button
+                <SiteLink href={section === "home" ? "/" : `/${section}`}
                   className={isNavSectionActive(section) ? "is-active" : ""}
-                  onClick={() => scrollToSection(section)}
+                  onNavigate={() => scrollToSection(section)}
                   onMouseEnter={() => preloadSectionResources(section)}
                   onFocus={() => preloadSectionResources(section)}
                   aria-current={isNavSectionActive(section) ? "page" : undefined}
                   key={section}
                 >
                   {label}
-                </button>
+                </SiteLink>
               ))}
               <button
                 className="nav-login"
@@ -2181,6 +1990,8 @@ function App() {
                       onNavigateHome={scrollToSection}
                       onNavigateProduct={navigateToProduct}
                     />
+                  ) : activeOemPage ? (
+                    <OemPage />
                   ) : activeClientPage ? (
                     <ClientPage onNavigateHome={scrollToSection} />
                   ) : activeAboutPage ? (
@@ -2201,6 +2012,8 @@ function App() {
                     <NewArrivalsPage onNavigateHome={scrollToSection} />
                   ) : activePrivacyPolicyPage ? (
                     <PrivacyPolicyPage onNavigateHome={scrollToSection} />
+                  ) : hasStandalonePage ? (
+                    <section className="about-modern-hero"><div className="container"><h1>Page not found</h1><a className="button primary" href="/">Browse our products</a></div></section>
                   ) : (
                     <>
                       <section className="hero" id="home">
@@ -2240,9 +2053,9 @@ function App() {
                             <m.h1 variants={heroItemVariants}>{heroSlides[heroIndex].title}</m.h1>
                             <m.p variants={heroItemVariants}>{heroSlides[heroIndex].text}</m.p>
                             <m.div className="hero-actions" variants={heroItemVariants}>
-                              <button className="button primary" onClick={() => scrollToSection("products")}>
-                                Explore solutions <ArrowRight size={18} />
-                              </button>
+                              <SiteLink className="button primary" href="/products/electronic-eco-toilet" onNavigate={() => navigateToProduct("electronic-eco-toilet")}>
+                                Explore electronic toilets <ArrowRight size={18} />
+                              </SiteLink>
                               <button className="button glass" onClick={() => scrollToSection("contact")}>
                                 Talk to our team
                               </button>
@@ -2280,10 +2093,10 @@ function App() {
                                 <i aria-hidden="true" />
                                 <p>{featuredProduct.short}</p>
                               </div>
-                              <button
+                              <SiteLink
                                 className="hero-featured-stage"
-                                type="button"
-                                onClick={() => navigateToProduct(featuredProduct.pageSlug)}
+                                href={`/products/${featuredProduct.pageSlug}`}
+                                onNavigate={() => navigateToProduct(featuredProduct.pageSlug)}
                                 aria-label={`Open ${featuredProduct.title}`}
                               >
                                 <span className="hero-featured-glow" aria-hidden="true" />
@@ -2300,7 +2113,7 @@ function App() {
                                     <i className={index === activeFeaturedIndex ? "is-active" : ""} key={product.title} />
                                   ))}
                                 </span>
-                              </button>
+                              </SiteLink>
                             </div>
                             <div className="hero-product-strip" aria-label="Featured Aarya Innovtech products">
                               {heroCarouselProducts.map((product, index) => (
@@ -2378,8 +2191,7 @@ function App() {
                               since 2019.
                             </p>
                             <p>
-                              The product range covers Electronic ECO Toilet, Bio-Digester, Organic Waste
-                              Green Waste Reprocessor, PET Bottle Shredder, Computer Kiosk, and Vending Machines.
+                              Our public toilet range includes <a href="/products/electronic-eco-toilet">Smart Buddy E2T electronic toilets</a>, <a href="/products/portable-toilet">portable toilets</a> and <a href="/products/modular-toilet">modular toilets</a>. We also build <a href="/products/organic-waste-composter">organic waste composters</a> and <a href="/products/computer-kiosk">self-service kiosks</a>. Explore our <a href="/oem-manufacturing">OEM manufacturing capabilities in Nashik</a>.
                             </p>
                             <div className="about-points">
                               <div><BadgeCheck size={21} /><span><strong>Public-use systems</strong>Designed for highways, malls, airports, railway stations, tourist places, and Smart City locations</span></div>
@@ -2393,8 +2205,8 @@ function App() {
                         <div className="container">
                           <div className="product-spotlight-heading" data-reveal>
                             <span className="eyebrow"><Leaf size={15} /> Product range</span>
-                            <h2>Product machines, shown with clear deployment details.</h2>
-                            <p>Less reading, more product clarity. Pick a machine to view deployment details.</p>
+                            <h2>Public toilets, waste composters and kiosks</h2>
+                            <p>Compare equipment for your site and request a quotation from our Nashik factory.</p>
                           </div>
 
                           <div className="product-spotlight-marquee" aria-label="Aarya Innovtech product showcase">
@@ -2406,10 +2218,10 @@ function App() {
                                     const isDuplicate = groupIndex > 0;
 
                                     return (
-                                      <button
+                                      <SiteLink
                                         className="product-spotlight-card"
-                                        type="button"
-                                        onClick={() => openProduct(product)}
+                                        href={`/products/${product.pageSlug}`}
+                                        onNavigate={() => openProduct(product)}
                                         tabIndex={isDuplicate ? -1 : undefined}
                                         key={`${groupIndex}-${product.title}`}
                                       >
@@ -2419,7 +2231,7 @@ function App() {
                                           <strong>{product.title}</strong>
                                           <em>View product <ArrowRight size={15} /></em>
                                         </span>
-                                      </button>
+                                      </SiteLink>
                                     );
                                   })}
                                 </div>
@@ -2639,26 +2451,27 @@ function App() {
             <div className="footer-column footer-explore" data-reveal style={{ "--reveal-delay": "80ms" }}>
               <h3>Explore</h3>
               <ul className="footer-link-list">
+                <li><a href="/oem-manufacturing"><ChevronRight size={15} /> OEM Manufacturing</a></li>
                 <li>
-                  <button onClick={navigateToAbout} type="button"><ChevronRight size={15} /> About Us</button>
+                  <SiteLink href="/about" onNavigate={navigateToAbout}><ChevronRight size={15} /> About Us</SiteLink>
                 </li>
                 <li>
-                  <button onClick={navigateToClients} type="button"><ChevronRight size={15} /> Clients</button>
+                  <SiteLink href="/clients" onNavigate={navigateToClients}><ChevronRight size={15} /> Clients</SiteLink>
                 </li>
                 <li>
-                  <button onClick={() => scrollToSection("projects")} type="button"><ChevronRight size={15} /> Products</button>
+                  <SiteLink href="/#products" onNavigate={() => scrollToSection("products")}><ChevronRight size={15} /> Products</SiteLink>
                 </li>
                 <li>
-                  <button onClick={navigateToAchievements} type="button"><ChevronRight size={15} /> Achievements</button>
+                  <SiteLink href="/achievements" onNavigate={navigateToAchievements}><ChevronRight size={15} /> Achievements</SiteLink>
                 </li>
                 <li>
-                  <button onClick={navigateToCareer} type="button"><ChevronRight size={15} /> Career</button>
+                  <SiteLink href="/career" onNavigate={navigateToCareer}><ChevronRight size={15} /> Career</SiteLink>
                 </li>
                 <li>
-                  <button onClick={navigateToGallery} type="button"><ChevronRight size={15} /> Gallery</button>
+                  <SiteLink href="/gallery" onNavigate={navigateToGallery}><ChevronRight size={15} /> Gallery</SiteLink>
                 </li>
                 <li>
-                  <button onClick={navigateToContact} type="button"><ChevronRight size={15} /> Contact Us</button>
+                  <SiteLink href="/contact" onNavigate={navigateToContact}><ChevronRight size={15} /> Contact Us</SiteLink>
                 </li>
               </ul>
             </div>
@@ -2669,22 +2482,22 @@ function App() {
                   const isOpen = openFooterDropdown === product.slug;
                   return (
                     <li key={product.slug} style={{ display: 'flex', flexDirection: 'column', gap: isOpen ? '17px' : '0' }}>
-                      <button onClick={() => {
-                        if (product.subItems && product.subItems.length > 0) {
-                          setOpenFooterDropdown((curr) => (curr === product.slug ? null : product.slug));
-                        } else {
-                          navigateToProduct(product.slug);
-                        }
-                      }} type="button">
-                        {product.subItems ? (isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />) : <ChevronRight size={15} />} {product.navLabel || product.title}
-                      </button>
+                      {product.subItems ? (
+                        <button type="button" aria-expanded={isOpen} onClick={() => setOpenFooterDropdown(curr => curr === product.slug ? null : product.slug)}>
+                          {isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />} {product.navLabel}
+                        </button>
+                      ) : (
+                        <SiteLink href={`/products/${product.slug}`} onNavigate={() => navigateToProduct(product.slug)}>
+                          <ChevronRight size={15} /> {product.navLabel}
+                        </SiteLink>
+                      )}
                       {product.subItems && isOpen && (
                         <ul className="footer-sub-link-list" style={{ paddingLeft: '15px', listStyle: 'none', margin: 0, display: 'flex', flexDirection: 'column', gap: '17px' }}>
                           {product.subItems.map(sub => (
                             <li key={sub.slug}>
-                              <button onClick={() => navigateToProduct(sub.slug)} type="button">
+                              <SiteLink href={`/products/${sub.slug}`} onNavigate={() => navigateToProduct(sub.slug)}>
                                 <ChevronRight size={15} /> {sub.title}
-                              </button>
+                              </SiteLink>
                             </li>
                           ))}
                         </ul>
@@ -2734,7 +2547,7 @@ function App() {
               <p>Copyright Aarya Innovtech Pvt. Ltd. All Rights Reserved.</p>
             </div>
             <div className="footer-bottom-actions">
-              <button onClick={navigateToPrivacyPolicy} type="button">Privacy Policy</button>
+              <SiteLink href="/privacy-policy" onNavigate={navigateToPrivacyPolicy}>Privacy Policy</SiteLink>
 
               <button className="footer-back-top" onClick={() => hasStandalonePage ? window.scrollTo({ top: 0, behavior: "smooth" }) : scrollToSection("home")} type="button" aria-label="Back to top">
                 <ArrowUp size={22} />
@@ -2783,10 +2596,12 @@ function App() {
 
         {selectedMedia && (
           <div className="modal-backdrop media-backdrop" onMouseDown={() => setSelectedMedia(null)}>
-            <article className={`media-modal ${selectedMedia.type === "video" ? "is-video" : ""}`} role="dialog" aria-modal="true" aria-labelledby="media-title" tabIndex={-1} ref={mediaModalRef} onMouseDown={(event) => event.stopPropagation()}>
+            <article className={`media-modal ${selectedMedia.zoomable ? "photo-zoom-dialog" : selectedMedia.type === "video" ? "is-video" : ""}`} role="dialog" aria-modal="true" aria-labelledby="media-title" tabIndex={-1} ref={mediaModalRef} onMouseDown={(event) => event.stopPropagation()}>
               <button className="modal-close" onClick={() => setSelectedMedia(null)} aria-label="Close media viewer"><X /></button>
               {selectedMedia.type === "video" ? (
                 <video src={selectedMedia.src} poster={selectedMedia.poster} controls autoPlay playsInline preload="metadata" />
+              ) : selectedMedia.zoomable ? (
+                <ZoomablePhoto key={selectedMedia.src} src={selectedMedia.src} alt={selectedMedia.alt} loading="eager" viewer />
               ) : (
                 <img src={selectedMedia.src} alt={selectedMedia.alt} loading="lazy" decoding="async" />
               )}

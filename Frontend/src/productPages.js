@@ -35,11 +35,13 @@ const commonPublicSites = ["Highways", "Malls", "Airports", "Railway Stations", 
 
 const electronicEcoToilet = {
   slug: "electronic-eco-toilet",
-  title: "Electronic ECO Toilet",
+  title: "Smart Buddy E2T Electronic Eco Toilet",
+  searchTitle: "Smart Buddy E2T Electronic Eco Toilet Manufacturer in Nashik",
+  searchDescription: "Aarya Innovtech manufactures Smart Buddy E2T self-cleaning public toilets in Nashik, Maharashtra. Compare entry options and request a municipal or institutional quote.",
   navLabel: "Electronic ECO Toilet",
   subtitle: "Maintainable public toilet with automatic cleaning",
   summary:
-    "Electronic ECO Toilets are maintainable public toilets with self-cleaning mechanisms. They support automatic flushing, automatic pre-flush, controlled entry, power backup, water backup, and women-friendly hygiene features.",
+    "Aarya Innovtech manufactures the Smart Buddy E2T electronic eco toilet in Nashik, Maharashtra. Designed for municipal and institutional sites, this self-cleaning public toilet combines automatic flushing and floor cleaning with controlled entry and water and power backup.",
   image: "/imagesss/toilet 1.jpeg",
   imageAlt: "Electronic ECO Toilet",
   galleryImages: [
@@ -152,11 +154,13 @@ const bioDigester = {
 
 const organicWasteComposter = {
   slug: "organic-waste-composter",
-  title: "Green Waste Reprocessor",
-  navLabel: "Green Waste Reprocessor",
+  title: "Automatic Organic Waste Composter",
+  navLabel: "Organic Waste Composter",
+  searchTitle: "Organic Waste Composter Manufacturer in Nashik",
+  searchDescription: "Compare 25 to 2000 kg/day Smart Buddy organic waste composters made in Nashik. Explore food waste composting machines for hotels and institutions and request a quote.",
   subtitle: "Converts biodegradable waste into compost in 24-36 hours",
   summary:
-    "Composting Machine operates with a simple mechanism that breaks down the complex biodegradable waste into its simpler forms, and converts into compost. The machine is empowered by a geared motor for mixing & churning purpose and high speed motor to crush the waste material.",
+    "Aarya Innovtech manufactures the Smart Buddy Green Waste Reprocessor in Nashik for on-site food and organic waste composting. Match the machine to your daily waste input: the AI-50 handles 50 kg/day and the AI-100 handles 100 kg/day. The range covers 25 to 2000 kg/day.",
   image: profileProductImage("organic-waste-composter.jpg"),
   imageAlt: "Green Waste Reprocessor machine",
   galleryImages: [
@@ -536,7 +540,9 @@ const foodKiosk = {
 
 const computerKiosk = {
   slug: "computer-kiosk",
-  title: "Computer Kiosk",
+  title: "Smart Buddy Self-Service Computer Kiosk",
+  searchTitle: "Self-Service Kiosk Manufacturer in Nashik",
+  searchDescription: "Aarya Innovtech manufactures touchscreen kiosks in Nashik. Explore computer, ticket, health and water ATM kiosks and discuss your OEM configuration.",
   navLabel: "Kiosk",
   subItems: [
     { title: "Computer Kiosk", slug: "computer-kiosk" },
@@ -548,7 +554,7 @@ const computerKiosk = {
   ],
   subtitle: "Industrial interactive information terminal, public service & OEM computing kiosk",
   summary:
-    "The Smart Buddy Computer Kiosk is a ruggedized interactive computing station built for 24/7 public service access, civic e-governance, digital information lookup, visitor management, and customized OEM industrial applications. Engineered with heavy-gauge steel and industrial-grade electronics, it withstands demanding public use.",
+    "Aarya Innovtech manufactures Smart Buddy self-service kiosks in Nashik, Maharashtra. The touchscreen computer kiosk supports visitor registration, digital information lookup and civic services. Choose the display, enclosure and optional peripherals for your OEM application.",
   image: productImage("computer-kiosk-product-1000x600.webp"),
   imageAlt: "Computer kiosk product",
   galleryImages: [
@@ -1445,8 +1451,8 @@ export const productPages = {
 
 export const productPageList = [
   electronicEcoToilet,
-  bioDigester,
   organicWasteComposter,
+  bioDigester,
   petBottleShredder,
   computerKiosk,
   vendingMachines,
