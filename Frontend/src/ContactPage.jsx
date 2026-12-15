@@ -71,7 +71,8 @@ function ContactPage({ onNavigateHome, onSubmit, mailStatus }) {
               </div>
             </div>
           </div>
-          <form className="contact-form contact-page-form" data-reveal onSubmit={onSubmit}>
+          <noscript><p>To request a quotation, email <a href="mailto:sales@aaryainnovtech.com">sales@aaryainnovtech.com</a> or call <a href="tel:+918806796868">+91 88067 96868</a>.</p></noscript>
+          <form method="post" className="contact-form contact-page-form" data-reveal onSubmit={onSubmit}>
             <div className="form-trap" aria-hidden="true">
               <label htmlFor="contact-page-website">Website</label>
               <input id="contact-page-website" name="website" type="text" tabIndex={-1} autoComplete="off" />

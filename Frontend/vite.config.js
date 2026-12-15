@@ -1,8 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { searchBuild } from "./scripts/search-build.js";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), searchBuild()],
   server: {
     host: true,
     port: 5173,

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aaryainnovtech1.vercel.app/sitemap.xml
+Sitemap: https://aaryainnovtech.com/sitemap.xml

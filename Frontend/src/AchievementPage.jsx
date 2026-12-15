@@ -9,8 +9,9 @@ import {
   GraduationCap,
   Sparkles,
   Trophy,
-  Users,
 } from "lucide-react";
+import SiteLink from "./components/SiteLink.jsx";
+import ZoomablePhoto from "./components/ZoomablePhoto.jsx";
 import { deduplicateImages } from "./utils/galleryUtils.js";
 
 const imagePath = (section, file) => `/media/achievements/${section}/${file}`;
@@ -31,8 +32,8 @@ const rawAchievementSections = [  {
     highlights: ["Naari Shakti Award", "Women Leadership", "Special Recognition"],
     images: [
       ["award.jpeg", "Naari Shakti Award presentation"],
-      ["certificate.jpeg", "Naari Shakti Certificate"],
-      ["trophy.jpeg", "Naari Shakti Trophy"],
+      ["certificate.jpeg", "Naari Shakti Award selection letter"],
+      ["trophy.jpeg", "Trophies at the Naari Shakti Award ceremony"],
     ].map(([file, alt], i) => ({ id: `ns-${i}`, src: imagePath("Naari shakti", file), alt })),
   },
   {
@@ -85,10 +86,10 @@ const rawAchievementSections = [  {
     highlights: ["Student awards", "Chief guest address", "School community"],
     images: [
       [optimizedImagePath("school-awards", "ganesh-prayer.jpeg"), "Ganesh prayer before the school ceremony"],
-      [optimizedImagePath("school-awards", "lamp-lighting.jpeg"), "Lamp lighting ceremony"],
-      [optimizedImagePath("school-awards", "chief-guest-award.jpeg"), "Chief guest receiving an award on stage"],
+      [optimizedImagePath("school-awards", "lamp-lighting.jpeg"), "Bouquet presentation on the school stage"],
+      [optimizedImagePath("school-awards", "chief-guest-award.jpeg"), "Welcoming the guest at the school entrance"],
       [optimizedImagePath("school-awards", "stage-speech-wide.jpeg"), "Speaker addressing the audience from the stage"],
-      [optimizedImagePath("school-awards", "school-group-stage.jpeg"), "Group photo on the school stage"],
+      [optimizedImagePath("school-awards", "school-group-stage.jpeg"), "Group photograph at the school's Ganesh display"],
       [optimizedImagePath("school-awards", "student-award-plaque.jpeg"), "Student receiving a plaque"],
     ].map(([src, alt], i) => ({ id: `sch-${i}`, src, alt })),
   },
@@ -125,7 +126,7 @@ const rawAchievementSections = [  {
       ["meeting-certificates-wall.jpeg", "Meeting room with certificates wall"],
       ["conference-room-discussion.jpeg", "Discussion in the conference room"],
       ["mentor-sofa-talk.jpeg", "Mentor speaking from the sofa"],
-      ["student-question.jpeg", "Student asking a question"],
+      ["student-question.jpeg", "Guest speaker in conversation with a student"],
       ["plaque-presentation.jpeg", "Plaque presentation at the institute"],
     ].map(([file, alt], i) => ({ id: `mi-${i}`, src: imagePath("moonje-institute", file), alt })),
   },
@@ -148,19 +149,21 @@ const featuredMoments = achievementSections.slice(0, 4).map((section) => ({
   target: section.id,
 }));
 
+function AchievementPhoto({ src, alt, caption = alt, category, onOpenMedia, className = "", loading = "lazy" }) {
+  return (
+    <figure className={`achievement-photo ${className}`} data-reveal>
+      <SiteLink href={src} aria-label={`View photo: ${caption}`}
+        onNavigate={onOpenMedia && (() => onOpenMedia({ title: caption, category, src, alt, type: "image", zoomable: true }))}>
+        <ZoomablePhoto src={src} alt={alt} loading={loading} />
+      </SiteLink>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 function AchievementPage({ onNavigateHome, onOpenMedia }) {
   const scrollToEvent = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const openMedia = (image, sectionEyebrow) => {
-    onOpenMedia?.({
-      title: image.alt,
-      category: sectionEyebrow,
-      src: image.src,
-      alt: image.alt,
-      type: "image",
-    });
   };
 
   return (
@@ -231,18 +234,18 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
 
           <div className="achievement-feature-grid">
             {featuredMoments.map((moment, index) => (
-              <button
-                type="button"
-                className={index === 0 ? "is-featured" : ""}
-                onClick={() => scrollToEvent(moment.target)}
+              <article
                 data-reveal
-                style={{ "--achievement-feature-image": `url(${moment.image})`, "--reveal-delay": `${index * 65}ms` }}
+                style={{ "--reveal-delay": `${index * 65}ms` }}
                 key={moment.target}
               >
-                <img src={moment.image} alt={moment.title} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                <SiteLink href={moment.image} aria-label={`View photo: ${moment.title}`}
+                  onNavigate={() => onOpenMedia({ title: moment.title, category: moment.label, src: moment.image, alt: moment.title, type: "image", zoomable: true })}>
+                  <ZoomablePhoto src={moment.image} alt={moment.title} loading={index === 0 ? "eager" : "lazy"} />
+                </SiteLink>
+                <button type="button" onClick={() => scrollToEvent(moment.target)}>{moment.title}</button>
                 <span>{moment.label}</span>
-                <strong>{moment.title}</strong>
-              </button>
+              </article>
             ))}
           </div>
         </div>
@@ -255,7 +258,7 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
           <section
             className={`achievement-event section ${sectionIndex % 2 ? "is-soft" : ""}`}
             id={section.id}
-            style={{ "--achievement-section-image": `url(${section.hero})` }}
+            style={{ "--achievement-section-image": `url("${section.hero}")` }}
             key={section.id}
           >
             <div className="container">
@@ -274,13 +277,9 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
               </div>
 
               <div className="achievement-event-layout">
-                <article className="achievement-event-hero" data-reveal>
-                  <img src={section.hero} alt={section.heroAlt} loading={sectionIndex === 0 ? "eager" : "lazy"} decoding="async" />
-                  <div>
-                    <span>{String(sectionIndex + 1).padStart(2, "0")}</span>
-                    <strong>{section.eyebrow}</strong>
-                  </div>
-                </article>
+                <AchievementPhoto className="achievement-event-photo" src={section.hero} alt={section.heroAlt}
+                  caption={section.title} category={section.eyebrow} onOpenMedia={onOpenMedia}
+                  loading={sectionIndex === 0 ? "eager" : "lazy"} />
 
                 <div className="achievement-event-facts" data-reveal>
                   {section.highlights.map((highlight) => (
@@ -293,23 +292,12 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
               </div>
 
               {section.images.length > 0 ? (
-                <div className="achievement-gallery" data-reveal>
+                <div className="achievement-gallery">
                   {section.images.map((image, imageIndex) => (
-                    <figure
-                      className={imageIndex === 0 ? "is-wide" : ""}
-                      data-reveal
-                      style={{ "--achievement-image": `url(${image.src})`, "--reveal-delay": `${Math.min(imageIndex, 10) * 38}ms`, cursor: "pointer" }}
+                    <AchievementPhoto
                       key={image.id || image.src}
-                      onClick={() => openMedia(image, section.eyebrow)}
-                    >
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        loading={sectionIndex === 0 && imageIndex === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                      />
-                      <figcaption>{image.alt}</figcaption>
-                    </figure>
+                      src={image.src} alt={image.alt} category={section.eyebrow} onOpenMedia={onOpenMedia}
+                      loading={sectionIndex === 0 && imageIndex === 0 ? "eager" : "lazy"} />
                   ))}
                 </div>
               ) : null}
