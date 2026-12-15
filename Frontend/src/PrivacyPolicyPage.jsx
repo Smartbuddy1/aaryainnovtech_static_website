@@ -56,7 +56,7 @@ function PrivacyPolicyPage({ onNavigateHome }) {
             <BadgeCheck size={24} />
             <strong>Simple use policy</strong>
             <p>Your details are used to respond to your product enquiry and support your requirement.</p>
-            <span>Last updated: June 25, 2026</span>
+            <span>Last updated on 15 December 2026</span>
           </aside>
         </div>
       </section>
@@ -85,6 +85,13 @@ function PrivacyPolicyPage({ onNavigateHome }) {
             ))}
           </div>
 
+          <h2>Optional analytics cookies</h2>
+          <p>
+            If you allow analytics cookies, Google Analytics measures visits, product views,
+            clicks on call, WhatsApp and quotation links, and successful enquiries.
+            We do not include your form entries in analytics events. You can decline and still
+            use the website. To change your choice, open Cookie settings in the footer.
+          </p>
 
         </div>
       </section>

@@ -183,6 +183,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
               <SiteLink
                 className={`button ${product.slug === "electronic-eco-toilet" ? "outline-dark" : "primary"}`}
                 href="/contact"
+                data-quote
                 onNavigate={() => onNavigateHome("contact")}
               >
                 Get a Quote
@@ -228,7 +229,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
                 <h2>Smart Buddy E2T model options</h2>
                 <ul>{product.specifications.filter(spec => spec.label === "Toilet Model").map(spec => <li key={spec.value}>{spec.value}</li>)}</ul>
                 <p>For a quotation, share your installation location, number of units and preferred entry method.</p>
-                <a href="/contact">Request an electronic toilet quote</a>
+                <a href="/contact" data-quote>Request an electronic toilet quote</a>
               </div>
             </article>
             <figure className="installation-example">
