@@ -1,6 +1,8 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import SEO from "./components/SEO.jsx";
+import AnalyticsSettings from "./components/AnalyticsSettings.jsx";
+import { trackEnquiry } from "./analytics.js";
 import SiteLink from "./components/SiteLink.jsx";
 import ZoomablePhoto from "./components/ZoomablePhoto.jsx";
 import { getPageDetails } from "./searchPages.js";
@@ -1093,7 +1095,7 @@ function NewArrivalsPage({ onNavigateHome }) {
                 <span key={highlight}><BadgeCheck size={15} /> {highlight}</span>
               ))}
             </div>
-            <button className="button primary" type="button" onClick={() => onNavigateHome("contact")}>
+            <button className="button primary" type="button" data-quote onClick={() => onNavigateHome("contact")}>
               Enquire now <ArrowRight size={17} />
             </button>
           </div>
@@ -1806,12 +1808,13 @@ function App({ initialPath } = {}) {
         body: JSON.stringify({ type: "contact", name, phone, message, website, formStartedAt }),
       });
 
-      if (!response.ok) {
+      if (!response.ok || (await response.json()).ok !== true) {
         throw new Error("Email failed");
       }
 
       setMailStatus("sent");
       currentForm.reset();
+      if (!website) trackEnquiry();
     } catch {
       setMailStatus("error");
     } finally {
@@ -2548,6 +2551,10 @@ function App({ initialPath } = {}) {
             </div>
             <div className="footer-bottom-actions">
               <SiteLink href="/privacy-policy" onNavigate={navigateToPrivacyPolicy}>Privacy Policy</SiteLink>
+              <AnalyticsSettings
+                product={activeProductPage}
+                ready={!loaderVisible && !menuOpen && !selectedMedia && !selectedProduct}
+              />
 
               <button className="footer-back-top" onClick={() => hasStandalonePage ? window.scrollTo({ top: 0, behavior: "smooth" }) : scrollToSection("home")} type="button" aria-label="Back to top">
                 <ArrowUp size={22} />
@@ -2587,7 +2594,7 @@ function App({ initialPath } = {}) {
                   <span key={feature}><CheckCircle2 size={17} /> {feature}</span>
                 ))}
               </div>
-              <button className="button primary" onClick={() => { setSelectedProduct(null); scrollToSection("contact"); }}>
+              <button className="button primary" data-quote onClick={() => { setSelectedProduct(null); scrollToSection("contact"); }}>
                 Enquire about this product <ArrowRight size={17} />
               </button>
             </article>
