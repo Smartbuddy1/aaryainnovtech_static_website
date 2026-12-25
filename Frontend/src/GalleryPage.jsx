@@ -80,7 +80,7 @@ const rawGallerySections = [
   {
     id: "sports-league",
     eyebrow: "Sports and community",
-    title: "Team moments at Sakal Premier League Nashik",
+    title: "Team moments at Sakal Premier League Nashik 2025",
     summary: "Brand visibility, team photographs, and kit handover moments from the cricket team.",
     icon: Trophy,
     images: [
@@ -110,6 +110,87 @@ const rawGallerySections = [
         size: "large",
         width: 3120,
         height: 4160,
+      },
+    ],
+  },
+  {
+    id: "sakal-premier-league-2026",
+    eyebrow: "Sakal Premier League",
+    title: "Sakal Premier League 2026",
+    summary: "Opening day of Sakal Premier League 2026—match-day excitement, team spirit, and memorable moments from the ground.",
+    icon: Trophy,
+    images: [
+      {
+        id: "spl-event-team-night",
+        src: galleryPath("SPL", "WhatsApp Image 2026-12-24 at 1.30.52 PM.jpeg"),
+        title: "Sakal Premier League team photograph",
+        alt: "Aarya Innovtech team and Sakal Premier League players at the cricket event",
+        size: "wide",
+        width: 1280,
+        height: 960,
+      },
+      {
+        id: "spl-stage-team-night",
+        src: galleryPath("SPL", "WhatsApp Image 2026-12-24 at 1.30.54 PM.jpeg"),
+        title: "Teams gathered on stage",
+        alt: "Teams gathered on stage at the Sakal Premier League",
+        size: "wide",
+        width: 1280,
+        height: 960,
+      },
+      {
+        id: "spl-winner-trophy",
+        src: galleryPath("SPL", "WhatsApp Image 2026-12-24 at 1.30.56 PM.jpeg"),
+        title: "Sakal Premier League winner's trophy",
+        alt: "Sakal Premier League winner's trophy on display",
+        size: "large",
+        width: 960,
+        height: 1280,
+      },
+      {
+        id: "spl-trophy-presentation",
+        src: galleryPath("SPL", "WhatsApp Image 2026-12-24 at 1.30.57 PM.jpeg"),
+        title: "Trophy presentation",
+        alt: "Aarya Innovtech representative beside the Sakal Premier League winning trophy",
+        size: "large",
+        width: 960,
+        height: 1280,
+      },
+      {
+        id: "spl-organizers-team",
+        src: galleryPath("SPL", "WhatsApp Image 2026-12-24 at 1.31.09 PM.jpeg"),
+        title: "Players and event organizers",
+        alt: "Aarya Innovtech team with players and event organizers",
+        size: "wide",
+        width: 1280,
+        height: 960,
+      },
+      {
+        id: "spl-team-organizers",
+        src: galleryPath("SPL", "WhatsApp Image 2026-12-24 at 1.31.17 PM.jpeg"),
+        title: "Team and organizers with the trophy",
+        alt: "Sakal Premier League players and organizers with the winning trophy",
+        size: "wide",
+        width: 1280,
+        height: 960,
+      },
+      {
+        id: "spl-player-group",
+        src: galleryPath("SPL", "WhatsApp Image 2026-12-24 at 1.31.18 PM.jpeg"),
+        title: "Sakal Premier League player group",
+        alt: "Group photograph with Sakal Premier League players",
+        size: "wide",
+        width: 1280,
+        height: 960,
+      },
+      {
+        id: "spl-newspaper-coverage",
+        src: galleryPath("SPL", "news.jpeg"),
+        title: "Sakal Premier League newspaper coverage",
+        alt: "Sakal newspaper coverage of the Premier League",
+        size: "wide",
+        width: 1600,
+        height: 900,
       },
     ],
   },
@@ -226,15 +307,20 @@ const rawGallerySections = [
   },
 ];
 
-const gallerySections = rawGallerySections.map((section) => ({
-  ...section,
-  images: deduplicateImages(section.images),
-}));
+const recentGallerySectionPriority = new Map([["sakal-premier-league-2026", 0]]);
+
+const gallerySections = rawGallerySections
+  .map((section) => ({
+    ...section,
+    images: deduplicateImages(section.images),
+  }))
+  .sort((a, b) => (recentGallerySectionPriority.get(a.id) ?? 999) - (recentGallerySectionPriority.get(b.id) ?? 999));
 
 const galleryHeroImages = deduplicateImages([
-  gallerySections[1]?.images?.[0] ? { ...gallerySections[1].images[0], category: gallerySections[1].eyebrow } : null,
-  gallerySections[2]?.images?.[0] ? { ...gallerySections[2].images[0], category: gallerySections[2].eyebrow } : null,
-  gallerySections[4]?.images?.[0] ? { ...gallerySections[4].images[0], category: gallerySections[4].eyebrow } : null,
+  ...["sakal-premier-league-2026", "public-sanitation", "sports-league"].map((id) => {
+    const section = gallerySections.find((item) => item.id === id);
+    return section?.images?.[0] ? { ...section.images[0], category: section.eyebrow } : null;
+  }),
 ].filter(Boolean));
 
 function GalleryPage({ onNavigateHome, onOpenMedia }) {

@@ -10236,6 +10236,41 @@ h1 {
 .achievement-event-photo img {
   aspect-ratio: 16 / 9;
   max-height: 460px;
+  object-fit: cover;
+}
+
+.achievement-event-photo.is-crop-fill img {
+  object-fit: cover;
+}
+
+.achievement-event-layout.is-portrait-feature {
+  grid-template-columns: minmax(0, 520px) minmax(250px, 0.7fr);
+  justify-content: center;
+  gap: 28px;
+}
+
+.achievement-event-layout.is-expanded-portrait-feature {
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+  gap: 22px;
+}
+
+.achievement-event-photo.is-portrait {
+  width: min(100%, 560px);
+  justify-self: center;
+}
+
+.achievement-event-photo.is-expanded-portrait {
+  width: min(100%, 560px);
+}
+
+.achievement-event-photo.is-portrait img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .photo-zoom-surface {
@@ -10360,6 +10395,10 @@ h1 {
 .achievement-gallery .achievement-photo {
   flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
   align-self: stretch;
+}
+
+.achievement-gallery .achievement-photo img {
+  object-fit: cover;
 }
 
 @media (max-width: 980px) {
@@ -11211,8 +11250,8 @@ h1 {
 
 .gallery-page-hero {
   position: relative;
-  min-height: 560px;
-  padding: 148px 0 64px;
+  min-height: 0;
+  padding: 128px 0 24px;
   overflow: hidden;
   color: #fff;
   background: #063f34;
@@ -11462,8 +11501,8 @@ h1 {
 
 @media (max-width: 980px) {
   .gallery-page-hero {
-    min-height: auto;
-    padding: 136px 0 54px;
+    min-height: min(730px, calc(100vh + 32px));
+    padding: 112px 0 20px;
   }
 
   .gallery-page-hero-grid,
@@ -11575,8 +11614,8 @@ h1 {
 
 .gallery-page-hero {
   position: relative;
-  min-height: 620px;
-  padding: 148px 0 72px;
+  min-height: min(820px, calc(100vh + 40px));
+  padding: 128px 0 32px;
   overflow: hidden;
   color: #fff;
   background: #052f29;
@@ -11619,9 +11658,9 @@ h1 {
 
 .gallery-page-copy h1 {
   max-width: 660px;
-  margin: 14px 0 16px;
+  margin: 4px 0 6px;
   color: #fff;
-  font-size: clamp(36px, 4.05vw, 58px);
+  font-size: clamp(28px, 2.6vw, 38px);
   font-weight: 650;
   letter-spacing: 0;
   line-height: 1.06;
@@ -11632,14 +11671,15 @@ h1 {
   margin: 0;
   color: rgba(255, 255, 255, 0.8);
   font-size: 16px;
-  line-height: 1.72;
+  font-size: 14px;
+  line-height: 1.3;
 }
 
 .gallery-page-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 26px;
+  margin-top: 8px;
 }
 
 .gallery-page-summary {
@@ -11647,7 +11687,7 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 8px;
 }
 
 .gallery-page-summary span {
@@ -11655,7 +11695,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 38px;
+  min-height: 26px;
   padding: 0 16px;
   color: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -11681,10 +11721,10 @@ h1 {
 .gallery-hero-preview {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.82fr);
-  grid-template-rows: repeat(2, minmax(150px, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  align-self: stretch;
-  min-height: 420px;
+  align-self: center;
+  height: clamp(420px, 52vh, 560px);
 }
 
 .gallery-hero-tile {
@@ -12062,11 +12102,14 @@ h1 {
 @media (max-width: 1120px) {
   .gallery-page-hero-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
   .gallery-hero-preview {
-    max-width: 760px;
-    min-height: 360px;
+    display: grid;
+    width: min(100%, 760px);
+    height: 180px;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 
   .gallery-page-card,
@@ -12091,11 +12134,11 @@ h1 {
 @media (max-width: 760px) {
   .gallery-page-hero {
     min-height: auto;
-    padding: 126px 0 46px;
+    padding: 96px 0 16px;
   }
 
   .gallery-page-copy h1 {
-    font-size: clamp(32px, 9.2vw, 42px);
+    font-size: clamp(28px, 8vw, 36px);
     overflow-wrap: anywhere;
   }
 
@@ -12119,15 +12162,16 @@ h1 {
   }
 
   .gallery-hero-preview {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 82px);
+    height: 176px;
+    gap: 12px;
   }
 
   .gallery-hero-tile,
   .gallery-hero-tile.tile-1 {
     grid-row: auto;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: auto;
   }
 
   .gallery-page-nav {

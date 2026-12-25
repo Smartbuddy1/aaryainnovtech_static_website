@@ -73,6 +73,48 @@ const rawAchievementSections = [  {
     ].map(([file, alt], i) => ({ id: `gif-${i}`, src: imagePath("global-impact-forum", file), alt })),
   },
   {
+    id: "sakal-feature",
+    eyebrow: "Newspaper feature",
+    title: "Aarya Innovtech's startup journey featured in Sakal",
+    location: "Nashik",
+    date: "2026",
+    icon: BookOpen,
+    hero: imagePath("Fast Startup", "WhatsApp Image 2026-12-24 at 11.19.28 AM.jpeg"),
+    heroAlt: "Sakal newspaper clipping featuring Aarya Innovtech and its startup journey",
+    summary:
+      "Sakal covers Aarya Innovtech's growth and its work creating sanitation and livelihood opportunities through public initiatives.",
+    highlights: ["Sakal newspaper coverage", "Startup growth", "Public sanitation initiatives"],
+    images: [],
+  },
+  {
+    id: "divya-marathi-feature",
+    eyebrow: "Newspaper feature",
+    title: "Smart Vending initiative featured in Divya Marathi",
+    location: "Nashik",
+    date: "30 November 2026",
+    icon: BookOpen,
+    hero: imagePath("BTG", "WhatsApp Image 2026-12-24 at 11.26.01 AM.jpeg"),
+    heroAlt: "Divya Marathi newspaper feature about the Smart Vending initiative for women",
+    summary:
+      "Divya Marathi features the Smart Vending initiative, which brings sanitation facilities and livelihood opportunities to women in public spaces.",
+    highlights: ["Divya Marathi newspaper coverage", "Women's sanitation facilities", "Livelihood opportunities"],
+    images: [],
+  },
+  {
+    id: "zed-gold-certification",
+    eyebrow: "MSME certification",
+    title: "MSME ZED Gold Certification",
+    location: "Aarya Innovtech Private Limited, Nashik",
+    date: "Issued 19 November 2026",
+    icon: BadgeCheck,
+    hero: imagePath("Zed Gold", "WhatsApp Image 2026-12-24 at 11.36.36 AM.jpeg"),
+    heroAlt: "MSME Sustainable ZED Gold certificate awarded to Aarya Innovtech Private Limited",
+    summary:
+      "Aarya Innovtech Private Limited received ZED Gold certification under the MSME Sustainable (ZED) Certification Scheme.",
+    highlights: ["ZED Gold certification", "MSME Sustainable Certification Scheme", "Certificate valid for three years"],
+    images: [],
+  },
+  {
     id: "school-awards",
     eyebrow: "Education recognition",
     title: "Prize distribution and student recognition ceremony",
@@ -132,10 +174,18 @@ const rawAchievementSections = [  {
   },
 ];
 
-const achievementSections = rawAchievementSections.map((section) => ({
-  ...section,
-  images: deduplicateImages(section.images),
-}));
+const recentAchievementPriority = new Map([
+  ["zed-gold-certification", 0],
+  ["divya-marathi-feature", 1],
+  ["sakal-feature", 2],
+]);
+
+const achievementSections = rawAchievementSections
+  .map((section) => ({
+    ...section,
+    images: deduplicateImages(section.images),
+  }))
+  .sort((a, b) => (recentAchievementPriority.get(a.id) ?? 999) - (recentAchievementPriority.get(b.id) ?? 999));
 
 const achievementStats = [
   { value: "2026", label: "Forum recognition", icon: Award },
@@ -276,8 +326,8 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
                 </aside>
               </div>
 
-              <div className="achievement-event-layout">
-                <AchievementPhoto className="achievement-event-photo" src={section.hero} alt={section.heroAlt}
+              <div className={`achievement-event-layout ${["sakal-feature", "divya-marathi-feature", "zed-gold-certification"].includes(section.id) ? "is-portrait-feature is-expanded-portrait-feature" : ""}`}>
+                <AchievementPhoto className={`achievement-event-photo ${section.id === "life-cycle-costing" ? "is-crop-fill" : ""} ${["sakal-feature", "divya-marathi-feature", "zed-gold-certification"].includes(section.id) ? "is-portrait is-expanded-portrait" : ""}`} src={section.hero} alt={section.heroAlt}
                   caption={section.title} category={section.eyebrow} onOpenMedia={onOpenMedia}
                   loading={sectionIndex === 0 ? "eager" : "lazy"} />
 
