@@ -151,27 +151,6 @@ const rawAchievementSections = [  {
       ["recognition-collage.jpeg", "Aarya Innovtech recognition collage"],
     ].map(([file, alt], i) => ({ id: `nn-${i}`, src: imagePath("nashik-next", file), alt })),
   },
-  {
-    id: "moonje-institute",
-    eyebrow: "Mentorship and institute connect",
-    title: "Dr. Moonje Institute interaction and recognition",
-    location: "Dr. Moonje Institute of Management and Computer Studies",
-    date: "Student interaction",
-    icon: BookOpen,
-    hero: imagePath("moonje-institute", "auditorium-group.jpeg"),
-    heroAlt: "Large student group photograph at Dr. Moonje Institute",
-    summary:
-      "A student interaction on entrepreneurship, leadership, and industry experience.",
-    highlights: ["Student mentoring", "Faculty interaction", "Award exchange"],
-    images: [
-      ["student-leaders-group.jpeg", "Student leaders with guest speaker"],
-      ["meeting-certificates-wall.jpeg", "Meeting room with certificates wall"],
-      ["conference-room-discussion.jpeg", "Discussion in the conference room"],
-      ["mentor-sofa-talk.jpeg", "Mentor speaking from the sofa"],
-      ["student-question.jpeg", "Guest speaker in conversation with a student"],
-      ["plaque-presentation.jpeg", "Plaque presentation at the institute"],
-    ].map(([file, alt], i) => ({ id: `mi-${i}`, src: imagePath("moonje-institute", file), alt })),
-  },
 ];
 
 const recentAchievementPriority = new Map([
