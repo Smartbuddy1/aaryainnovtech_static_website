@@ -3,7 +3,7 @@ import { productPages } from "./productPages.js";
 export const siteOrigin = "https://aaryainnovtech.com";
 
 const pages = {
-  "/": ["Public Toilet Manufacturer in Nashik, Maharashtra", "Aarya Innovtech manufactures Smart Buddy E2T electronic eco toilets, organic waste composters and self-service kiosks in Nashik, Maharashtra."],
+  "/": ["Public Toilet Manufacturer in Nashik, Maharashtra", "Compare Smart Buddy electronic, modular and portable public toilets from Aarya Innovtech in Nashik. Choose a layout and request a quote for your site."],
   "/oem-manufacturing": ["OEM Manufacturing in Nashik | Sanitation Equipment & Kiosks", "Explore Aarya Innovtech's Nashik OEM manufacturing capabilities for public toilets, organic waste composters and configurable self-service kiosks."],
   "/about": ["About Aarya Innovtech and Smart Buddy", "Meet the Nashik manufacturer behind Smart Buddy public sanitation and waste management equipment."],
   "/clients": ["Clients and Public-Sector Projects", "Explore organizations and public bodies using Aarya Innovtech equipment."],
@@ -15,7 +15,20 @@ const pages = {
   "/privacy-policy": ["Privacy Policy", "Read how Aarya Innovtech handles website enquiries and personal information."],
 };
 
-export const publicPaths = [...Object.keys(pages), ...Object.keys(productPages).map(slug => `/products/${slug}`)];
+// A public URL can change without changing the catalogue or analytics ID.
+export function productPath(slug) {
+  return productPages[slug]?.path ?? `/products/${slug}`;
+}
+
+export const productsByPath = new Map();
+export const previousProductPaths = new Map();
+for (const product of Object.values(productPages)) {
+  const path = productPath(product.slug);
+  productsByPath.set(path, product);
+  if (product.path) previousProductPaths.set(`/products/${product.slug}`, path);
+}
+
+export const publicPaths = [...Object.keys(pages), ...productsByPath.keys()];
 
 export function getPageDetails(path, product) {
   const [title, description] = product

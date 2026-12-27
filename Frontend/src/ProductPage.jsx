@@ -14,7 +14,8 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { productPages, productPageList } from "./productPages.js";
+import { productPages, productPageList, quoteButtonLabel } from "./productPages.js";
+import { productPath } from "./searchPages.js";
 import { deduplicateImages } from "./utils/galleryUtils.js";
 import SiteLink from "./components/SiteLink.jsx";
 
@@ -123,7 +124,18 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
     setActiveImage(galleryImages[0]);
   }, [galleryImages, product.slug]);
 
-
+  function renderText(text) {
+    if (!Array.isArray(text)) return text;
+    return text.map((part) => {
+      if (typeof part === "string") return part;
+      const href = part.slug ? productPath(part.slug) : part.href;
+      return (
+        <SiteLink key={href} href={href} onNavigate={part.slug ? () => onNavigateProduct(part.slug) : undefined}>
+          {part.label}
+        </SiteLink>
+      );
+    });
+  }
 
   return (
     <div className="product-category-page">
@@ -186,7 +198,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
                 data-quote
                 onNavigate={() => onNavigateHome("contact")}
               >
-                Get a Quote
+                {quoteButtonLabel}
               </SiteLink>
               {hasModels && (
                 <button
@@ -213,7 +225,17 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
                 <Icon size={28} />
                 <div>
                   <h2>{card.title}</h2>
-                  <p>{card.text}</p>
+                  {card.items ? (
+                    <ul>{card.items.map(item => <li key={item}><p>{item}</p></li>)}</ul>
+                  ) : (
+                    <p>{renderText(card.text)}</p>
+                  )}
+                  {card.detail && (
+                    <>
+                      <h2>{card.detail.title}</h2>
+                      <p>{card.detail.text}</p>
+                    </>
+                  )}
                 </div>
               </article>
             );
@@ -225,11 +247,13 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
         <section className="product-category-info">
           <div className="container product-category-info-grid">
             <article className="product-category-info-card">
+              {/* Reserve the card's icon column so the model list uses the text column. */}
+              <span aria-hidden="true" />
               <div>
-                <h2>Smart Buddy E2T model options</h2>
+                <h2>Which E2T entry option should we choose?</h2>
                 <ul>{product.specifications.filter(spec => spec.label === "Toilet Model").map(spec => <li key={spec.value}>{spec.value}</li>)}</ul>
-                <p>For a quotation, share your installation location, number of units and preferred entry method.</p>
-                <a href="/contact" data-quote>Request an electronic toilet quote</a>
+                <p>Choose SB-E2T-MDL1 for push-button entry. The MDL2 and MDL3 models support token or coin access. For sites that need smart cards as well as coins, compare MDL4 and MDL5.</p>
+                <SiteLink href="/contact" data-quote>{quoteButtonLabel}</SiteLink>
               </div>
             </article>
             <figure className="installation-example">
@@ -243,11 +267,16 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
       {product.slug === "computer-kiosk" && (
         <section className="product-category-info">
           <div className="container">
-            <h2>Self-service kiosk types</h2>
-            <ul>{product.subItems.filter(item => item.slug !== product.slug).map(item => (
-              <li key={item.slug}><SiteLink href={`/products/${item.slug}`} onNavigate={() => onNavigateProduct(item.slug)}>{item.title}</SiteLink></li>
-            ))}</ul>
-            <a href="/oem-manufacturing">OEM manufacturing in Nashik</a>
+            <h2>Which kiosk should I choose?</h2>
+            <ul>
+              <li>For visitor registration, consider a touchscreen and a webcam if the application needs a photograph.</li>
+              <li>For a government service centre, match the card reader, scanner or printer to the documents people use.</li>
+              <li>For tickets and passes, compare the <SiteLink href="/products/ticket-kiosk" onNavigate={() => onNavigateProduct("ticket-kiosk")}>ticket kiosk</SiteLink> and its payment options.</li>
+              <li>For a canteen, use a <SiteLink href="/products/food-kiosk" onNavigate={() => onNavigateProduct("food-kiosk")}>food ordering POS kiosk</SiteLink>. For documents, choose a <SiteLink href={productPath("printing-kiosk")} onNavigate={() => onNavigateProduct("printing-kiosk")}>self-service printing kiosk</SiteLink>.</li>
+              {product.subItems.filter(item => item.slug === "health-kiosk" || item.slug === "water-atm-kiosk").map(item => (
+                <li key={item.slug}><SiteLink href={`/products/${item.slug}`} onNavigate={() => onNavigateProduct(item.slug)}>{item.title}</SiteLink></li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
@@ -293,7 +322,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
           </div>
           <div className="product-category-more-grid">
             {otherProducts.map((item) => (
-              <SiteLink href={`/products/${item.slug}`} onNavigate={() => onNavigateProduct(item.slug)} key={item.slug}>
+              <SiteLink href={productPath(item.slug)} onNavigate={() => onNavigateProduct(item.slug)} key={item.slug}>
                 <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
                 <span>{item.subtitle}</span>
                 <strong>{item.title}</strong>

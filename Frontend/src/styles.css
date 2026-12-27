@@ -814,7 +814,7 @@ h1 {
   text-transform: uppercase;
 }
 
-.hero-bottom span {
+.hero-bottom p span {
   width: 42px;
   height: 1px;
   background: rgba(255, 255, 255, 0.48);
@@ -4224,7 +4224,7 @@ a.footer-contact-item:hover i {
   }
 
   .footer-contact-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
 
@@ -4240,6 +4240,7 @@ a.footer-contact-item:hover i {
 
   .footer-contact-item strong {
     font-size: 14px;
+    overflow-wrap: anywhere;
   }
 
   .footer-contact-item small {
@@ -9268,7 +9269,7 @@ textarea:focus-visible {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   .project-gallery {
     padding: 68px 0 72px;
   }
@@ -9786,13 +9787,13 @@ h1 {
 @media (max-width: 980px) {
   .achievements-page-hero {
     min-height: auto;
-    padding: 154px 0 78px;
+    padding: 120px 0 56px;
   }
 
   .achievements-page-hero-grid,
   .achievements-recognition-grid {
-    grid-template-columns: 1fr;
-    gap: 34px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
   }
 
   .achievements-page-copy h1 {
@@ -9823,9 +9824,13 @@ h1 {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   .achievements-page-hero {
-    padding: 142px 0 66px;
+    padding: 110px 0 36px;
+  }
+
+  .achievements-page-copy .product-breadcrumb {
+    margin-bottom: 20px;
   }
 
   .achievements-page-copy h1 {
@@ -9839,7 +9844,8 @@ h1 {
 
   .achievements-page-actions {
     display: grid;
-    max-width: 320px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    margin-top: 22px;
   }
 
   .achievements-page-actions .button,
@@ -9854,12 +9860,13 @@ h1 {
   }
 
   .achievements-page-proof {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-wrap: anywhere;
   }
 
   .achievements-page-proof article {
-    min-height: 112px;
-    padding: 15px;
+    min-height: 106px;
+    padding: clamp(10px, 3vw, 15px);
   }
 
   .achievements-page-proof strong {
@@ -9912,6 +9919,16 @@ h1 {
   background:
     linear-gradient(90deg, rgba(2, 30, 26, 0.96), rgba(3, 47, 40, 0.76) 48%, rgba(2, 30, 26, 0.86)),
     url("/media/achievements/global-impact-forum/global-impact-stage-handshake.jpg") center / cover;
+}
+
+@media (max-width: 980px) {
+  /* Frame the handshake behind the introduction, independently of the panel height. */
+  .achievements-page-hero-bg::before {
+    top: 72px;
+    height: clamp(340px, 86vw, 490px);
+    background-position: center, 64% center;
+    mask-image: linear-gradient(black 58%, transparent);
+  }
 }
 
 .home-achievements {
@@ -10421,21 +10438,36 @@ h1 {
     grid-row: span 2;
   }
 
+  .achievement-event {
+    scroll-margin-top: 88px;
+  }
+
   .achievement-event-intro,
-  .achievement-event-layout {
-    grid-template-columns: 1fr;
+  .achievement-event-layout,
+  .achievement-event-layout.is-portrait-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
   .achievement-event-intro {
-    gap: 18px;
+    margin-bottom: 16px;
   }
 
   .achievement-event-intro aside {
-    max-width: 460px;
+    padding: 14px 16px;
+  }
+
+  .achievement-event-photo img,
+  .achievement-event-photo.is-crop-fill img,
+  .achievement-gallery .achievement-photo img {
+    object-fit: contain;
+    aspect-ratio: auto 4 / 3;
+    max-height: 72svh;
   }
 
   .achievement-event-facts {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-wrap: anywhere;
   }
 
   .achievement-gallery {
@@ -10443,7 +10475,7 @@ h1 {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   .home-achievements {
     padding-block: 58px;
   }
@@ -10458,26 +10490,19 @@ h1 {
     gap: 8px;
   }
 
-  .home-achievement-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 142px;
-  }
-
-  .home-achievement-grid.count-2,
-  .home-achievement-grid.count-3,
-  .home-achievement-grid.count-4 {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 200px;
+  .home-achievement-group .home-achievement-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    grid-auto-rows: clamp(190px, 56vw, 270px);
   }
 
   .home-achievement-grid button.is-featured {
-    grid-column: span 2;
-    grid-row: span 2;
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 
   .home-achievement-grid button:only-child {
     grid-column: 1 / -1;
-    grid-row: span 2;
+    grid-row: auto;
   }
 
   .home-achievement-grid span {
@@ -10494,11 +10519,17 @@ h1 {
   }
 
   .achievement-event-facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .achievement-event-facts p {
     min-height: auto;
+    padding: 12px 14px;
+  }
+
+  .achievement-event.section,
+  .achievement-featured.section {
+    padding-block: clamp(32px, 8vw, 54px);
   }
 
 }
@@ -10510,6 +10541,11 @@ h1 {
 
   .achievement-feature-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .achievement-feature-grid img {
+    aspect-ratio: auto 4 / 3;
+    max-height: 65svh;
   }
 }
 
@@ -11067,6 +11103,29 @@ h1 {
 }
 
 @media (max-width: 1180px) {
+  .client-page-card,
+  .clients-page-mosaic-item {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .client-page-card {
+    aspect-ratio: auto;
+    min-height: 124px;
+    padding: 24px 12px 12px;
+  }
+
+  .clients-page-mosaic-item {
+    padding: 20px 10px 10px;
+  }
+
+  .client-page-card img,
+  .clients-page-mosaic img {
+    max-width: min(100%, 124px);
+    max-height: 86px;
+  }
+
   .hero-inner {
     grid-template-columns: minmax(0, 0.92fr) minmax(440px, 0.9fr);
     gap: 34px;
@@ -11078,7 +11137,7 @@ h1 {
   }
 
   .hero-featured-product {
-    grid-template-columns: minmax(0, 0.68fr) minmax(270px, 1fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     min-height: 252px;
   }
 
@@ -11093,7 +11152,9 @@ h1 {
   }
 
   .hero-featured-copy h2 {
-    margin-top: 28px;
+    margin-top: 20px;
+    font-size: clamp(26px, 2.55vw, 30px);
+    overflow-wrap: anywhere;
   }
 
   .hero-featured-stage img {
@@ -11107,6 +11168,8 @@ h1 {
   }
 
   .hero-product-tile {
+    min-width: 0;
+    overflow-wrap: anywhere;
     grid-template-rows: 72px auto 18px;
     min-height: 130px;
     padding: 9px 10px 11px;
@@ -12163,8 +12226,8 @@ h1 {
 
   .gallery-hero-preview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, 82px);
-    height: 176px;
+    grid-template-rows: clamp(130px, 40vw, 210px) clamp(112px, 31vw, 170px);
+    height: auto;
     gap: 12px;
   }
 
@@ -12172,6 +12235,16 @@ h1 {
   .gallery-hero-tile.tile-1 {
     grid-row: auto;
     aspect-ratio: auto;
+  }
+
+  .gallery-hero-tile.tile-1 {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-hero-tile span {
+    inset: auto 10px 10px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
   }
 
   .gallery-page-nav {
@@ -15692,8 +15765,10 @@ textarea::placeholder {
   mix-blend-mode: darken;
 }
 
-.product-category-hero[data-product="bio-digester"] .product-category-main-image img {
-  transform: scale(1.4);
+@media (min-width: 981px) {
+  .product-category-hero[data-product="bio-digester"] .product-category-main-image img {
+    transform: scale(1.4);
+  }
 }
 
 .product-category-thumbs {
@@ -17308,7 +17383,7 @@ body :where(.eyebrow,
   }
 }
 
-@media (min-width: 981px) {
+@media (min-width: 1181px) {
   .footer-grid {
     grid-template-columns:
       minmax(220px, 1fr) minmax(120px, 0.55fr) minmax(190px, 0.82fr) minmax(260px, 1fr);
@@ -18030,11 +18105,12 @@ svg {
   .nav-links.is-open {
     display: flex !important;
     flex-direction: column !important;
-    position: fixed !important;
-    top: 68px !important;
-    left: 10px !important;
-    right: 10px !important;
-    max-height: calc(100dvh - 84px) !important;
+    justify-content: flex-start;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom)) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior: contain !important;
@@ -18045,6 +18121,10 @@ svg {
     padding: 14px 12px 24px !important;
     z-index: 999999 !important;
     gap: 6px !important;
+  }
+
+  .nav-links.is-open > * {
+    flex-shrink: 0;
   }
 
   .nav-links > :is(button, a),
@@ -18085,8 +18165,9 @@ svg {
     flex-direction: column !important;
     position: static !important;
     width: 100% !important;
-    max-height: 380px !important;
-    overflow-y: auto !important;
+    /* Use the drawer's scroll area for the expanded product groups. */
+    max-height: none !important;
+    overflow-y: visible !important;
     -webkit-overflow-scrolling: touch !important;
     transform: none !important;
     box-shadow: none !important;
@@ -18119,7 +18200,7 @@ svg {
   }
 
   /* Sub items accordion in mobile drawer */
-  .nav-sub-dropdown:not(.is-open) {
+  .nav-product-item-wrapper .nav-sub-dropdown:not(.is-open) {
     display: none !important;
   }
 
@@ -18153,6 +18234,40 @@ svg {
   .nav-sub-dropdown :is(button, a):hover {
     color: var(--lime) !important;
     background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .contact-page-back {
+    display: flex;
+    margin-bottom: 16px;
+  }
+
+  .contact-page-form,
+  .career-application-form,
+  .career-form-row > *,
+  .contact-form-row > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-page-form :is(input, textarea),
+  .career-application-form :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .media-backdrop {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  .media-caption {
+    max-height: 35dvh;
+    padding: 12px 14px;
+  }
+
+  .media-modal.photo-zoom-dialog {
+    height: 100%;
   }
 }
 
@@ -18202,8 +18317,7 @@ svg {
   /* Hero Section */
   .hero {
     min-height: auto !important;
-    padding-top: 105px !important;
-    padding-bottom: 44px !important;
+    padding: 0 !important;
   }
 
   .hero-inner {
@@ -18211,11 +18325,41 @@ svg {
     flex-direction: column !important;
     gap: 28px !important;
     min-height: auto !important;
+    padding-block: 114px 74px !important;
   }
 
   .hero-copy {
+    padding-top: 0;
     width: 100% !important;
     max-width: 100% !important;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    max-width: none;
+    margin-top: 24px;
+  }
+
+  .hero-actions .button {
+    text-align: center;
+  }
+
+  .hero-proof-strip > div:last-child,
+  .intro-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero-proof-strip div + div {
+    border-left: 0;
+  }
+
+  .hero-proof-strip span {
+    font-size: 12px;
+  }
+
+  .hero-proof-strip strong {
+    font-size: 13px;
   }
 
   .hero-stage {
@@ -18345,9 +18489,8 @@ svg {
   }
 
   .product-category-main-image img {
-    max-height: 290px !important;
-    width: 100% !important;
-    object-fit: contain !important;
+    width: 100%;
+    height: 100%;
   }
 
   .product-category-thumbs,
@@ -18427,7 +18570,7 @@ svg {
   .clients-page-mosaic,
   .clients-page-proof {
     display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px !important;
   }
 
@@ -18505,21 +18648,29 @@ svg {
   .career-vacancies-grid,
   .career-grid {
     display: grid !important;
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 16px !important;
   }
 
   .career-form-row {
     display: grid !important;
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 14px !important;
   }
 
-  .career-vacancy-card {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    padding: 18px 16px !important;
+  .career-why-join-us,
+  .career-vacancy-box {
+    padding: 18px 16px;
+  }
+
+  .career-vacancy-apply-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .career-application-form,
+  .career-page-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Contact Page */
@@ -18527,7 +18678,7 @@ svg {
   .contact-details-grid,
   .contact-page-grid {
     display: grid !important;
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 28px !important;
   }
 
@@ -18560,9 +18711,7 @@ svg {
   }
 
   /* Achievements Page */
-  .home-achievement-grid,
-  .achievements-milestone-grid,
-  .achievement-event-facts {
+  .achievements-milestone-grid {
     display: grid !important;
     grid-template-columns: 1fr !important;
     gap: 18px !important;
@@ -18571,8 +18720,13 @@ svg {
   /* Footer Layout */
   .footer-grid {
     display: grid !important;
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 28px !important;
+  }
+
+  .footer-brand,
+  .footer-contact-column {
+    grid-column: 1 / -1;
   }
 
   .footer-contact-item {
@@ -18647,11 +18801,6 @@ svg {
     height: 32px !important;
     width: auto !important;
     margin-left: 0 !important;
-  }
-
-  .hero {
-    padding-top: 96px !important;
-    padding-bottom: 40px !important;
   }
 
   .hero h1 {

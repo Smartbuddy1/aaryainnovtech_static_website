@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { siteOrigin } from '../searchPages.js';
 
 const SEO = ({ title, description, canonical, product, noindex, type = 'website', image }) => {
-  const fullTitle = `${title} | Aarya Innovtech`;
+  const fullTitle = product?.appendBrand === false ? title : `${title} | Aarya Innovtech`;
   const url = canonical;
   const organization = {
     '@type': 'Organization',

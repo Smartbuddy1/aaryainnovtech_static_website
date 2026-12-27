@@ -1,4 +1,5 @@
 import React from "react";
+import { quoteButtonLabel } from "./productPages.js";
 
 export default function OemPage() {
   return (
@@ -18,7 +19,7 @@ export default function OemPage() {
             <li><a href="/products/organic-waste-composter">Organic waste composters</a> are available in capacities from 25 to 2000 kg/day.</li>
             <li><a href="/products/computer-kiosk">Self-service kiosks</a> can be configured with touchscreens, card readers and printers. Share the enclosure and peripheral requirements for your application.</li>
           </ul>
-          <a className="button primary" href="/contact" data-quote>Request an OEM quotation</a>
+          <a className="button primary" href="/contact" data-quote>{quoteButtonLabel}</a>
         </div>
       </section>
     </div>

@@ -3,6 +3,7 @@ import { GoogleGenAI } from '@google/genai';
 import { X, Send, Bot, User, RotateCcw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
+import { quoteButtonLabel } from '../productPages.js';
 
 // Initialize Gemini API
 const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
@@ -64,7 +65,7 @@ const SUGGESTED_QUESTIONS = [
   { label: "🥤 RVM Shredder", query: "Tell me about PET Bottle Shredder" },
   { label: "🍫 Vending Machines", query: "Tell me about your Vending Machines" },
   { label: "📞 Contact Sales", query: "How can I contact the sales team?" },
-  { label: "💰 Get Quote", query: "I want to request a price quotation" },
+  { label: `💰 ${quoteButtonLabel}`, query: "I want to request a price quotation" },
 ];
 
 const isMarathiQuery = (query) => {

@@ -5,7 +5,7 @@ import AnalyticsSettings from "./components/AnalyticsSettings.jsx";
 import { trackEnquiry } from "./analytics.js";
 import SiteLink from "./components/SiteLink.jsx";
 import ZoomablePhoto from "./components/ZoomablePhoto.jsx";
-import { getPageDetails } from "./searchPages.js";
+import { getPageDetails, previousProductPaths, productPath, productsByPath } from "./searchPages.js";
 import OemPage from "./OemPage.jsx";
 import {
   ArrowRight,
@@ -41,7 +41,7 @@ import {
   X,
 } from "lucide-react";
 import { clientRecords } from "./clientRecords.js";
-import { productPages, productPageList } from "./productPages.js";
+import { productPageList, quoteButtonLabel } from "./productPages.js";
 import {
   carouselItemVariants,
   footerRevealVariants,
@@ -236,33 +236,28 @@ const productImage = (file) => `/media/products/product-page-images/${file}`;
 
 const heroSlides = [
   {
-    eyebrow: "Public toilet manufacturer in Nashik",
-    title: "Smart Buddy E2T Electronic Eco Toilets",
-    text: "Aarya Innovtech manufactures self-cleaning public toilets in Nashik, Maharashtra. Explore Smart Buddy E2T models for municipal and institutional sites, with automatic flushing and a choice of entry controls.",
+    eyebrow: "Smart Buddy public toilets",
+    text: "Aarya Innovtech manufactures public toilets at its Ambad MIDC factory in Nashik. We build Smart Buddy electronic toilets for sites that need automatic cleaning, modular blocks for several users at a time and portable cabins for temporary locations.",
     image: newImage("11-eco-toilet-ranchi-twin-1200x800.jpg"),
   },
   {
     eyebrow: "Electronic ECO Toilet",
-    title: "Self-cleaning public toilets for high-footfall places.",
-    text: "E2T toilets support automatic flushing, pre-flush, floor and wall cleaning, smart access, backup systems, monitoring, and women-friendly hygiene options.",
+    text: "Self-cleaning public toilets for high-footfall places. E2T toilets support automatic flushing, pre-flush, floor and wall cleaning, smart access, backup systems, monitoring, and women-friendly hygiene options.",
     image: newImage("11-eco-toilet-ranchi-twin-1200x800.jpg"),
   },
   {
     eyebrow: "Smart public sanitation",
-    title: "Compact hygiene systems for modern public spaces.",
-    text: "Electronic ECO Toilet installations are designed for gardens, public facilities, campuses, commercial areas, and municipal locations.",
+    text: "Compact hygiene systems for modern public spaces. Electronic ECO Toilet installations are designed for gardens, public facilities, campuses, commercial areas, and municipal locations.",
     image: newImage("09-eco-toilet-park-clean-1200x800.jpg"),
   },
   {
     eyebrow: "Municipal-ready installations",
-    title: "Reliable toilet blocks for local bodies and public projects.",
-    text: "Our sanitation units support practical deployment with clear access, strong branding, clean utility panels, and dependable day-to-day operation.",
+    text: "Reliable toilet blocks for local bodies and public projects. Our sanitation units support practical deployment with clear access, strong branding, clean utility panels, and dependable day-to-day operation.",
     image: newImage("10-eco-toilet-ranchi-single-1200x800.jpg"),
   },
   {
     eyebrow: "High-footfall hygiene",
-    title: "Scalable public toilet infrastructure built for real sites.",
-    text: "From single units to multi-cabin installations, Aarya Innovtech delivers clean, maintainable, and site-ready sanitation systems.",
+    text: "Scalable public toilet infrastructure built for real sites. From single units to multi-cabin installations, Aarya Innovtech delivers clean, maintainable, and site-ready sanitation systems.",
     image: newImage("01-bio-toilet-exterior-orange-1200x800.jpg"),
   },
 ];
@@ -322,19 +317,19 @@ const products = [
     image: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
     thumb: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
     pageSlug: "organic-waste-composter",
-    features: ["25 to 2000 kg/day models", "No noise, no odor and no maintenance", "In-built temperature management"],
+    features: ["25 to 2000 kg/day models", "Stainless steel or coated mild steel", "In-built temperature management"],
   },
   {
     title: "Bio-Digester",
     short: "On-site waste treatment using anaerobic bio-digestion technology and a specially designed Bio-Digester Tank.",
-    text: "Bio-Digester uses Anaerobic Microbial Inoculum and a Bio-Digester Tank to treat human waste into water, carbon dioxide, methane, and safe liquid effluent without sewerage network or STP dependency.",
+    text: "A bio-digester tank treats toilet wastewater near the toilet block. Any proposed reuse depends on water quality, test results and local requirements.",
     icon: Leaf,
     tag: "Waste treatment",
     accent: "teal",
     image: productImage("bio-digester-new-thumb-product-1000x600.webp"),
     thumb: productImage("bio-digester-new-thumb-product-1000x600.webp"),
     pageSlug: "bio-digester",
-    features: ["No sewerage network or STP", "Pathogen reduction above 99%", "No de-sludging or moving parts"],
+    features: ["On-site treatment", "Anaerobic digestion", "Above-ground or below-ground installation"],
   },
   {
     title: "PET Bottle Shredder / RVM",
@@ -423,7 +418,7 @@ const products = [
   {
     title: "Composter for Solid Waste Management",
     short: "Decentralized commercial composting machine for organic and wet solid waste conversion.",
-    text: "Advanced decentralized composter designed for bulk solid waste processing. Converts organic wet waste, food leftovers, and garden scrap into rich pathogen-free compost within 24 to 36 hours.",
+    text: "This composter processes segregated food scraps, vegetable trimmings and suitable garden waste at the collection site.",
     icon: Leaf,
     tag: "Waste management",
     accent: "lime",
@@ -911,7 +906,7 @@ const getRoutePath = () => {
 
 const normalizePath = (path) => {
   const clean = path.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
-  return clean === "/careers" ? "/career" : clean;
+  return clean === "/careers" ? "/career" : previousProductPaths.get(clean) ?? clean;
 };
 
 function RouteFallback() {
@@ -1096,7 +1091,7 @@ function NewArrivalsPage({ onNavigateHome }) {
               ))}
             </div>
             <button className="button primary" type="button" data-quote onClick={() => onNavigateHome("contact")}>
-              Enquire now <ArrowRight size={17} />
+              {quoteButtonLabel} <ArrowRight size={17} />
             </button>
           </div>
         </div>
@@ -1110,7 +1105,8 @@ function App({ initialPath } = {}) {
   const [productMenuOpen, setProductMenuOpen] = useState(false);
   const [activeSubMenu, setActiveSubMenu] = useState(null);
   const [pagePath, setPagePath] = useState(() => normalizePath(initialPath ?? getRoutePath()));
-  const activeProductSlug = pagePath.startsWith("/products/") ? pagePath.slice("/products/".length) : null;
+  const activeProductPage = productsByPath.get(pagePath) ?? null;
+  const activeProductSlug = activeProductPage?.slug ?? null;
   const activeClientPage = pagePath === "/clients";
   const activeAboutPage = pagePath === "/about";
   const activeAchievementPage = pagePath === "/achievements";
@@ -1149,7 +1145,6 @@ function App({ initialPath } = {}) {
   const statsGridRef = useRef(null);
   const mailResetTimerRef = useRef(null);
   const pendingScrollSectionRef = useRef(typeof window !== "undefined" && window.location.hash === "#products" ? "products" : null);
-  const activeProductPage = Object.hasOwn(productPages, activeProductSlug) ? productPages[activeProductSlug] : null;
   const activeFeaturedIndex = featuredImageIndex % heroCarouselProducts.length;
   const featuredProduct = heroCarouselProducts[activeFeaturedIndex] ?? products[0];
   const featuredProductImage = featuredProduct.heroImage || featuredProduct.image;
@@ -1456,6 +1451,13 @@ function App({ initialPath } = {}) {
   }, [pagePath, statsActive]);
 
   useEffect(() => {
+    const { pathname, search, hash } = window.location;
+    if (previousProductPaths.get(pathname.replace(/\/+$/, "")) === pagePath) {
+      window.history.replaceState(window.history.state, "", pagePath + search + hash);
+    }
+  }, [pagePath]);
+
+  useEffect(() => {
     window.addEventListener("hashchange", applyRouteState);
     window.addEventListener("popstate", applyRouteState);
     return () => {
@@ -1733,7 +1735,7 @@ function App({ initialPath } = {}) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    navigateToRoute(`/products/${slug}`);
+    navigateToRoute(productPath(slug));
   };
 
   const navigateToNewArrivals = () => {
@@ -1918,7 +1920,7 @@ function App({ initialPath } = {}) {
                           <span>{product.navLabel}</span><ChevronRight size={14} />
                         </button>
                       ) : (
-                        <SiteLink href={`/products/${product.slug}`}
+                        <SiteLink href={productPath(product.slug)}
                           className={activeProductSlug === product.slug ? "is-active" : ""}
                           onMouseEnter={() => preloadRouteBundle("product")} onFocus={() => preloadRouteBundle("product")}
                           onNavigate={() => { navigateToProduct(product.slug); productMenuButtonRef.current?.focus(); }}>
@@ -1928,7 +1930,7 @@ function App({ initialPath } = {}) {
                       {product.subItems && (
                         <div className={`nav-sub-dropdown ${activeSubMenu === product.slug ? "is-open" : ""}`}>
                           {product.subItems.map((sub) => (
-                            <SiteLink key={sub.slug} href={`/products/${sub.slug}`} onNavigate={() => navigateToProduct(sub.slug)}>
+                            <SiteLink key={sub.slug} href={productPath(sub.slug)} onNavigate={() => navigateToProduct(sub.slug)}>
                               {sub.title}
                             </SiteLink>
                           ))}
@@ -2053,15 +2055,15 @@ function App({ initialPath } = {}) {
                             <m.span className="eyebrow light" variants={heroItemVariants}>
                               <Sparkles size={15} /> {heroSlides[heroIndex].eyebrow}
                             </m.span>
-                            <m.h1 variants={heroItemVariants}>{heroSlides[heroIndex].title}</m.h1>
+                            <m.h1 variants={heroItemVariants}>Public Toilet Manufacturer in Nashik, Maharashtra</m.h1>
                             <m.p variants={heroItemVariants}>{heroSlides[heroIndex].text}</m.p>
                             <m.div className="hero-actions" variants={heroItemVariants}>
                               <SiteLink className="button primary" href="/products/electronic-eco-toilet" onNavigate={() => navigateToProduct("electronic-eco-toilet")}>
                                 Explore electronic toilets <ArrowRight size={18} />
                               </SiteLink>
-                              <button className="button glass" onClick={() => scrollToSection("contact")}>
-                                Talk to our team
-                              </button>
+                              <SiteLink className="button glass" href="/contact" onNavigate={() => scrollToSection("contact")}>
+                                {quoteButtonLabel}
+                              </SiteLink>
                             </m.div>
                             <m.div className="hero-proof-strip" aria-label="Aarya Innovtech proof points" variants={heroItemVariants} style={{ marginTop: "32px", width: "fit-content" }}>
                               <div>
@@ -2098,7 +2100,7 @@ function App({ initialPath } = {}) {
                               </div>
                               <SiteLink
                                 className="hero-featured-stage"
-                                href={`/products/${featuredProduct.pageSlug}`}
+                                href={productPath(featuredProduct.pageSlug)}
                                 onNavigate={() => navigateToProduct(featuredProduct.pageSlug)}
                                 aria-label={`Open ${featuredProduct.title}`}
                               >
@@ -2187,18 +2189,36 @@ function App({ initialPath } = {}) {
                             </div>
                           </div>
                           <div className="about-copy" data-reveal="from-right">
-                            <span className="eyebrow"><Building2 size={15} /> Company Overview</span>
-                            <h2>Original Equipment Manufacturer of special purpose machines.</h2>
-                            <p className="lead">
-                              Aarya Innovtech is an OEM for hygiene-sector special purpose machines
-                              since 2019.
-                            </p>
+                            <span className="eyebrow"><Building2 size={15} /> Public toilet options</span>
+                            <h2>Which public toilet suits your site?</h2>
+                            <ul className="lead">
+                              <li><SiteLink href="/products/electronic-eco-toilet" onNavigate={() => navigateToProduct("electronic-eco-toilet")}>Electronic eco toilets</SiteLink> combine automatic flushing and floor cleaning with a choice of entry controls. They suit public sites where operators need to manage access throughout the day.</li>
+                              <li><SiteLink href="/products/modular-toilet" onNavigate={() => navigateToProduct("modular-toilet")}>Modular toilet blocks</SiteLink> can include accessible cubicles alongside other facilities at a school, municipal park or transport terminal.</li>
+                              <li><SiteLink href="/products/portable-toilet" onNavigate={() => navigateToProduct("portable-toilet")}>Portable toilets</SiteLink> can move between locations as an event schedule or construction project changes.</li>
+                            </ul>
+                            <h2>Public toilet installations in Maharashtra</h2>
                             <p>
-                              Our public toilet range includes <a href="/products/electronic-eco-toilet">Smart Buddy E2T electronic toilets</a>, <a href="/products/portable-toilet">portable toilets</a> and <a href="/products/modular-toilet">modular toilets</a>. We also build <a href="/products/organic-waste-composter">organic waste composters</a> and <a href="/products/computer-kiosk">self-service kiosks</a>. Explore our <a href="/oem-manufacturing">OEM manufacturing capabilities in Nashik</a>.
+                              Our installation map includes Kalwan and Trimbakeshwar in Nashik district. For a new location, start with the number of people likely to arrive at the busiest time. A bus stand may need several cubicles at once, while a smaller site may need a single unit with controlled entry.
                             </p>
                             <div className="about-points">
-                              <div><BadgeCheck size={21} /><span><strong>Public-use systems</strong>Designed for highways, malls, airports, railway stations, tourist places, and Smart City locations</span></div>
-                              <div><Factory size={21} /><span><strong>Office and factory network</strong>Nashik Office, Mumbai Office, and Ambad MIDC factory listed in Maharashtra</span></div>
+                              <div>
+                                <BadgeCheck size={21} />
+                                <div>
+                                  <h2>Equipment for a shared public site</h2>
+                                  <p>
+                                    Planning a bus terminal or visitor facility? Our <SiteLink href="/oem-manufacturing">Nashik manufacturing team</SiteLink> also builds <SiteLink href="/products/computer-kiosk" onNavigate={() => navigateToProduct("computer-kiosk")}>self-service kiosks</SiteLink> for information desks, <SiteLink href="/products/pet-bottle-shredder" onNavigate={() => navigateToProduct("pet-bottle-shredder")}>reverse vending machines</SiteLink> for bottle returns and <SiteLink href="/products/organic-waste-composter" onNavigate={() => navigateToProduct("organic-waste-composter")}>organic waste composters</SiteLink> for food courts.
+                                  </p>
+                                </div>
+                              </div>
+                              <div>
+                                <Factory size={21} />
+                                <div>
+                                  <h2>What do you need for a quotation?</h2>
+                                  <p>
+                                    Share the location, expected daily use, available space and water supply. Tell us whether the site has a sewer connection so we can discuss the layout and any need for an <SiteLink href="/products/bio-digester" onNavigate={() => navigateToProduct("bio-digester")}>on-site bio-digester</SiteLink>.
+                                  </p>
+                                </div>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -2223,7 +2243,7 @@ function App({ initialPath } = {}) {
                                     return (
                                       <SiteLink
                                         className="product-spotlight-card"
-                                        href={`/products/${product.pageSlug}`}
+                                        href={productPath(product.pageSlug)}
                                         onNavigate={() => openProduct(product)}
                                         tabIndex={isDuplicate ? -1 : undefined}
                                         key={`${groupIndex}-${product.title}`}
@@ -2490,7 +2510,7 @@ function App({ initialPath } = {}) {
                           {isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />} {product.navLabel}
                         </button>
                       ) : (
-                        <SiteLink href={`/products/${product.slug}`} onNavigate={() => navigateToProduct(product.slug)}>
+                        <SiteLink href={productPath(product.slug)} onNavigate={() => navigateToProduct(product.slug)}>
                           <ChevronRight size={15} /> {product.navLabel}
                         </SiteLink>
                       )}
@@ -2498,7 +2518,7 @@ function App({ initialPath } = {}) {
                         <ul className="footer-sub-link-list" style={{ paddingLeft: '15px', listStyle: 'none', margin: 0, display: 'flex', flexDirection: 'column', gap: '17px' }}>
                           {product.subItems.map(sub => (
                             <li key={sub.slug}>
-                              <SiteLink href={`/products/${sub.slug}`} onNavigate={() => navigateToProduct(sub.slug)}>
+                              <SiteLink href={productPath(sub.slug)} onNavigate={() => navigateToProduct(sub.slug)}>
                                 <ChevronRight size={15} /> {sub.title}
                               </SiteLink>
                             </li>
@@ -2595,7 +2615,7 @@ function App({ initialPath } = {}) {
                 ))}
               </div>
               <button className="button primary" data-quote onClick={() => { setSelectedProduct(null); scrollToSection("contact"); }}>
-                Enquire about this product <ArrowRight size={17} />
+                {quoteButtonLabel} <ArrowRight size={17} />
               </button>
             </article>
           </div>

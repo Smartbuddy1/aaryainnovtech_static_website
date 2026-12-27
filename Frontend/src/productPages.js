@@ -3,6 +3,8 @@ const productImage = (file) => `/media/products/product-page-images/${file}`;
 const profileProductImage = (file) => `/media/pdf-profile-products/${file}`;
 const brochurePdf = (file) => `/brochures/${file}`;
 
+export const quoteButtonLabel = "Get a Quote";
+
 const brochureFiles = {
   electronicEcoToilet: brochurePdf("smart-buddy-electronic-eco-toilet.pdf"),
   bioDigester: brochurePdf("smart-buddy-bio-digester.pdf"),
@@ -31,17 +33,15 @@ const brochureFiles = {
   pulverizer: brochurePdf("pulverizer.pdf"),
 };
 
-const commonPublicSites = ["Highways", "Malls", "Airports", "Railway Stations", "Tourist Places", "Smart City"];
-
 const electronicEcoToilet = {
   slug: "electronic-eco-toilet",
   title: "Smart Buddy E2T Electronic Eco Toilet",
-  searchTitle: "Smart Buddy E2T Electronic Eco Toilet Manufacturer in Nashik",
-  searchDescription: "Aarya Innovtech manufactures Smart Buddy E2T self-cleaning public toilets in Nashik, Maharashtra. Compare entry options and request a municipal or institutional quote.",
+  searchTitle: "Electronic Eco Toilet Manufacturer in Nashik",
+  searchDescription: "Explore Smart Buddy E2T public toilet automation, entry controls, IoT monitoring and SMS alerts. Compare models for municipal sites across Maharashtra.",
   navLabel: "Electronic ECO Toilet",
   subtitle: "Maintainable public toilet with automatic cleaning",
   summary:
-    "Aarya Innovtech manufactures the Smart Buddy E2T electronic eco toilet in Nashik, Maharashtra. Designed for municipal and institutional sites, this self-cleaning public toilet combines automatic flushing and floor cleaning with controlled entry and water and power backup.",
+    "Aarya Innovtech builds Smart Buddy E2T electronic eco toilets in Nashik, Maharashtra. A park can offer push-button entry, while a transport terminal can use tokens. Both can automate routine cleaning.",
   image: "/imagesss/toilet 1.jpeg",
   imageAlt: "Electronic ECO Toilet",
   galleryImages: [
@@ -54,15 +54,35 @@ const electronicEcoToilet = {
   heroPoints: [
     "Automatic flushing and pre-flush",
     "Floor and wall pressurized cleaning",
-    "Power and water backup",
+    "Power and water backup options",
     "Coin, smart-card, or push-button entry",
     "Women-friendly vending and incinerator options",
   ],
   infoCards: [
-    { type: "features", title: "Major Features", text: "Water saving, waste treatment, IoT monitoring, SMS intimation, surveillance, and anti-theft alarm." },
-    { type: "applications", title: "Where It Can Be Installed", text: commonPublicSites.join(", ") },
-    { type: "benefits", title: "Impact", text: "Supports reduced open defecation, healthcare cost reduction, job creation, and environmental stewardship." },
-    { type: "customization", title: "Variants", text: "Push button, token or coin, smart card and coin, plus male and female community urinal variants." },
+    {
+      type: "features",
+      title: "How public toilet automation works",
+      text: "Visitors enter using the access method you select. The toilet handles pre-flushing and automatic flushing. Pressurised jets clean the floor and walls. Water and power backup options help site managers plan for interruptions.",
+    },
+    {
+      type: "applications",
+      title: "Smart toilet technology in Maharashtra",
+      text: "An IoT smart toilet can send SMS alerts to the team responsible for the site. Before choosing a model, check which events it can report and what connection it needs. For a group of sites, assign someone to receive each alert and arrange a visit.",
+    },
+    {
+      type: "benefits",
+      title: "Smart toilets for Smart City projects in Maharashtra",
+      text: "A municipal team planning several sites can specify a different entry method for each location. List the expected peak use, water availability and power supply for each location. If two sites share a maintenance crew, decide which person will respond to alerts during each shift.",
+    },
+    {
+      type: "customization",
+      title: "Choosing smart sanitation technology in Nashik",
+      text: [
+        "When planning an eco-smart sanitation system in Nashik, check the water needed for each cleaning cycle and where wastewater will go. Ask for model-specific figures and discuss ",
+        { slug: "bio-digester", label: "on-site wastewater treatment" },
+        " where a sewer connection is unavailable.",
+      ],
+    },
   ],
   specifications: [
     { label: "Toilet Model", value: "SB-E2T-MDL1 - Push button" },
@@ -101,44 +121,61 @@ const electronicEcoToilet = {
 const bioDigester = {
   slug: "bio-digester",
   title: "Bio-Digester",
+  searchTitle: "Bio-Digester Tank Manufacturer in Nashik",
+  searchDescription: "Explore an anaerobic bio-digester system for toilet wastewater. Compare tank locations and share your site details with Aarya Innovtech in Nashik.",
   navLabel: "Bio-Digester",
-  subtitle: "On-site waste treatment without sewer dependency",
+  subtitle: "On-site treatment for sites without a sewer connection",
   summary:
-    "Bio-Digester is a zero-waste on-site sanitation treatment system using anaerobic bio-digestion technology. It does not need a sewerage network or sewage treatment plant and can work as an independent system.",
+    "Aarya Innovtech supplies bio-digester tanks for public toilets and modular sanitation blocks. For a site without a sewer connection, the tank provides a way to treat toilet wastewater close to where it is generated.",
   image: profileProductImage("bio-digester-tank.jpg"),
   imageAlt: "Bio-Digester tank system",
   galleryImages: [
     { src: profileProductImage("bio-digester-tank.jpg"), alt: "Bio-Digester tank from company profile" },
   ],
   heroPoints: [
-    "No sewerage network required",
-    "No sewage treatment plant required",
-    "No moving parts",
-    "No de-sludging or cleaning needed",
-    "Effluent usable for irrigation and gardening",
+    "Anaerobic treatment close to the toilet block",
+    "Above-ground or below-ground tank",
+    "Tank sizing based on daily visits and peak use",
+    "Access for inspection",
+    "Outlet planning based on water quality and local requirements",
   ],
   infoCards: [
-    { type: "features", title: "Technology", text: "Anaerobic Microbial Inoculum, also known as AMI or DRDO bacteria, with a Bio-Digester Tank." },
-    { type: "applications", title: "Installation", text: "Connected to the toilet outlet and installed either above or below the ground." },
-    { type: "benefits", title: "Hygiene", text: "Reduces pathogens by more than 99% and organic matter by 99%." },
-    { type: "customization", title: "Maintenance", text: "No foul smell, no clogging, and no infestation of cockroaches or flies." },
+    {
+      type: "features",
+      title: "How a bio-digester treats toilet wastewater",
+      text: "The toilet outlet connects to a tank where microorganisms break down organic matter in the absence of oxygen. This process is called anaerobic digestion. The site plan must also account for what happens to the liquid leaving the tank.",
+    },
+    {
+      type: "applications",
+      title: "Above-ground or below-ground installation?",
+      text: "The tank can sit above or below ground. The position of the toilet outlet, available space and access for inspection all affect the choice. A drawing that shows the cubicles, pipe route and proposed tank position helps the project team assess both options.",
+    },
+    {
+      type: "benefits",
+      title: "What size tank does a public toilet need?",
+      text: [
+        "Two toilet blocks with the same number of cubicles can have different daily loads. Send the estimated number of visits per day, peak usage and flushing arrangement with your enquiry for a ",
+        { slug: "modular-toilet", label: "modular toilet block" },
+        " or ",
+        { slug: "electronic-eco-toilet", label: "electronic public toilet" },
+        ".",
+      ],
+    },
+    {
+      type: "customization",
+      title: "Can the treated water be reused?",
+      text: "Any proposed reuse depends on water quality, test results and local requirements. Ask for the relevant treatment data before specifying an outlet or reuse arrangement.",
+    },
   ],
   specifications: [
     { label: "Technology", value: "Anaerobic bio-digestion" },
     { label: "Bacteria Formulation", value: "Anaerobic Microbial Inoculum (AMI or DRDO bacteria)" },
     { label: "Tank", value: "Bio-Digester Tank (BDT)" },
     { label: "Installation", value: "Above ground or below ground" },
-    { label: "Output", value: "Water, carbon dioxide, methane (biogas), and safe liquid effluent" },
-    { label: "Pathogen Reduction", value: ">99%" },
-    { label: "Organic Matter Reduction", value: "99%" },
   ],
   technicalDetails: [
-    "Psychrotrophic bacteria break down waste matter into usable water and gas through an anaerobic process.",
-    "The system is not limited by place or temperature and does not require major infrastructure.",
-    "Human waste is treated into effluent that is safe to discharge.",
-    "Commercially available toilet cleaners can be used.",
-    "Effluent is non-toxic and usable for irrigation and gardening purposes.",
-    "Effluent is free from odour and solid waste.",
+    "Microorganisms break down organic matter in the absence of oxygen.",
+    "Assess the outlet arrangement against water quality, test results and local requirements.",
   ],
   brochureUrl: brochureFiles.bioDigester,
   brochureFilename: "Smart_Buddy_Bio-Digester.pdf",
@@ -155,31 +192,49 @@ const bioDigester = {
 const organicWasteComposter = {
   slug: "organic-waste-composter",
   title: "Automatic Organic Waste Composter",
-  navLabel: "Organic Waste Composter",
   searchTitle: "Organic Waste Composter Manufacturer in Nashik",
-  searchDescription: "Compare 25 to 2000 kg/day Smart Buddy organic waste composters made in Nashik. Explore food waste composting machines for hotels and institutions and request a quote.",
-  subtitle: "Converts biodegradable waste into compost in 24-36 hours",
+  searchDescription: "Compare industrial composting equipment in Nashik for canteens and food waste. See Smart Buddy models from 25 to 2,000 kg per day and request a quote.",
+  navLabel: "Organic Waste Composter",
+  subtitle: "Smart Buddy Green Waste Reprocessor",
   summary:
-    "Aarya Innovtech manufactures the Smart Buddy Green Waste Reprocessor in Nashik for on-site food and organic waste composting. Match the machine to your daily waste input: the AI-50 handles 50 kg/day and the AI-100 handles 100 kg/day. The range covers 25 to 2000 kg/day.",
+    "Aarya Innovtech manufactures the Smart Buddy Green Waste Reprocessor in Nashik, Maharashtra. This automatic organic waste composter helps factories, hotels and institutional kitchens process food waste where they generate it.",
   image: profileProductImage("organic-waste-composter.jpg"),
   imageAlt: "Green Waste Reprocessor machine",
   galleryImages: [
     { src: profileProductImage("organic-waste-composter.jpg"), alt: "Green Waste Reprocessor machine from company profile" },
   ],
   heroPoints: [
-    "Entire composting process in one machine.",
-    "High quality organic compost ready to use within 24-36 hours.",
-    "Stainless steel or mild steel with epoxy coating for maximum durability.",
-    "No noise, no odor and no maintenance required.",
-    "Fully automatic yet compact.",
-    "In-built temperature management.",
-    "Compact, safe and easy to operate.",
+    "Automatic shredding and mixing",
+    "In-built temperature management",
+    "Stainless steel or epoxy-coated mild steel construction",
+    "Compact design for on-site processing",
+    "Models from 25 to 2,000 kg per day",
   ],
   infoCards: [
-    { type: "features", title: "Product Features", text: "Compact, safe, easy to operate, and built for high quality organic compost output." },
-    { type: "applications", title: "Area of Applications", text: "Buildings, educational institutes, vegetable markets, small townships, marriage halls, malls, industries, and hotels." },
-    { type: "benefits", title: "Fabrication", text: "Stainless steel or mild steel with epoxy coating fabrication for maximum durability." },
-    { type: "customization", title: "Capacity Range", text: "Standard profile capacities from 25 kg/day to 2000 kg/day." },
+    {
+      type: "features",
+      title: "Industrial composting equipment in Nashik",
+      text: "A factory canteen may serve several shifts, with most food waste arriving after lunch. Record the weight after each shift and the total for the day. The daily total helps you compare capacities, while the delivery schedule helps you plan loading and storage.",
+    },
+    {
+      type: "applications",
+      title: "How do I compare models?",
+      text: "The range runs from 25 to 2,000 kg per day. For a canteen generating 80 kg of food waste on an ordinary day, the AI-50 is below the daily requirement. The AI-100 is a starting point for comparison. If peak days regularly exceed 100 kg, include the AI-150 in your review.",
+    },
+    {
+      type: "benefits",
+      title: "What should I include in a factory enquiry?",
+      text: "Send the average and peak daily weights, food waste types, available floor space and power supply. Ask for the proposed model’s dimensions, connected electrical load and cleaning schedule. Stainless steel and coated mild steel options are available.",
+    },
+    {
+      type: "customization",
+      title: "Does the same equipment suit a mixed collection site?",
+      text: [
+        "For a housing society or ward handling several waste streams, start with our ",
+        { slug: "solid-waste-composter", label: "guide to segregated wet waste" },
+        " and identify the organic fraction before comparing capacities.",
+      ],
+    },
   ],
   modelCapacities: [
     { model: "AI-25", capacity: 25 },
@@ -216,10 +271,13 @@ const organicWasteComposter = {
 const petBottleShredder = {
   slug: "pet-bottle-shredder",
   title: "PET Bottle Shredder",
+  searchTitle: "PET Bottle Shredder & Reverse Vending Machine in Nashik",
+  appendBrand: false,
+  searchDescription: "Compare PET bottle shredding, container checks and reward options on Aarya Innovtech’s reverse vending machine. Request a quote for your location.",
   navLabel: "PET Bottle Shredder",
-  subtitle: "Disposal and incentivized recycling for bottles, cans and Tetra Pak",
+  subtitle: "Container checks and optional rewards for bottle returns",
   summary:
-    "PET Bottle Shredder helps recycle empty bottles, cans, and Tetra Pak waste with touch screen operation, object checking, and tracking features.",
+    "Aarya Innovtech is a reverse vending machine manufacturer in Nashik, Maharashtra. Our machines combine a PET bottle shredder with a public collection point. A touchscreen guides visitors through the return process.",
   image: profileProductImage("pet-bottle-shredder-rvm.jpg"),
   imageAlt: "PET Bottle Shredder",
   galleryImages: [
@@ -229,14 +287,38 @@ const petBottleShredder = {
     "Suitable for PET bottles, aluminium cans and Tetra Pak",
     "Object verification system",
     "21 inch user interactive touch screen",
-    "E-wallet cashback",
-    "IoT integration and 24X7 live machine tracking",
+    "Optional e-wallet cashback for eligible returns",
+    "IoT integration and remote tracking options",
   ],
   infoCards: [
-    { type: "features", title: "Product Features", text: "Municipal waste disposal by shredding with object verification and safety protections." },
-    { type: "applications", title: "Where It Can Be Installed", text: "Bus stands, malls, airports, railway stations, tourist places, gardens, and events." },
-    { type: "benefits", title: "Advance Features", text: "Touch screen, e-wallet cashback, app-based or cloud controlling, IoT integration, and live tracking." },
-    { type: "customization", title: "Shredder Build", text: "Two counter rotating shafts, mild steel body, and hardened special alloy steel cutter." },
+    {
+      type: "features",
+      title: "How does an RVM differ from a shredder?",
+      text: "A shredder cuts bottles into smaller pieces for collection. A reverse vending machine, or RVM, also manages the interaction with the person returning a container. It can check the item, record activity and offer a reward where the operator has enabled one.",
+    },
+    {
+      type: "applications",
+      title: "How does a bottle return work?",
+      items: [
+        "The visitor follows the touchscreen instructions and inserts an empty container.",
+        "The machine checks the item against the materials it accepts.",
+        "The unit shreds accepted PET bottles. Operators can offer e-wallet cashback for eligible returns.",
+      ],
+    },
+    {
+      type: "benefits",
+      title: "Which containers can the machine accept?",
+      text: "The range covers PET bottles, aluminium cans and beverage cartons. Confirm the container types and sizes for the proposed unit before choosing signage for your collection point.",
+    },
+    {
+      type: "customization",
+      title: "Planning a collection point",
+      text: "For a bus stand, shopping centre or railway station, share the expected number of returns per day, the collection schedule and whether your team needs remote tracking. Ask about the space and power needed for the selected configuration.",
+      detail: {
+        title: "Shredder Build",
+        text: "Two counter rotating shafts, mild steel body, and hardened special alloy steel cutter.",
+      },
+    },
   ],
   specifications: [
     { label: "Waste Type", value: "PET bottle, aluminium cans and Tetra Pak" },
@@ -431,7 +513,10 @@ const waterAtmKiosk = {
 
 const printingKiosk = {
   slug: "printing-kiosk",
+  path: "/products/sale-of-point",
   title: "Point of Sale (POS) Kiosk",
+  searchTitle: "Self-Service Printing Kiosk in Nashik",
+  searchDescription: "Explore self-service printing, scanning and copying for colleges, libraries and public service centres. Ask about file uploads, payment options and paper sizes.",
   navLabel: "POS Kiosk",
   subtitle: "Automated 24/7 self-service document printing, scanning & photocopying station",
   summary:
@@ -449,10 +534,30 @@ const printingKiosk = {
     "100% Data Privacy: Automatic cryptographic session wiping immediately after printing",
   ],
   infoCards: [
-    { type: "features", title: "Print from Anywhere", text: "Upload files on WhatsApp or web and simply scan your personal QR code at the kiosk to print." },
-    { type: "applications", title: "Where It Can Be Installed", text: "Universities, colleges, libraries, district courts, government e-Seva centers, and co-working spaces." },
-    { type: "benefits", title: "Zero Privacy Risk", text: "Files are processed in encrypted memory and erased automatically once printed." },
-    { type: "customization", title: "High Paper Capacity", text: "Dual lockable paper cassettes holding up to 2,500 sheets with automated low-paper cloud alerts." },
+    {
+      type: "features",
+      title: "How do users print a document?",
+      text: "A visitor sends a file through a supported upload channel, selects the print settings and pays at the kiosk. Upload options include WhatsApp, a web link and USB. The kiosk also supports copying and scanning from paper originals.",
+    },
+    {
+      type: "applications",
+      title: "Which print options are available?",
+      text: "Compare A4 and Legal paper, black-and-white and colour output, and the available payment methods. A campus library may need frequent A4 printing, while a service centre may also need a document feeder for multi-page forms.",
+    },
+    {
+      type: "benefits",
+      title: "What should we check before installation?",
+      text: "Estimate pages per day and peak demand. Plan who will replenish paper, replace consumables and help visitors when a print job stops. Ask for a demonstration of the file deletion process if users will print personal records.",
+    },
+    {
+      type: "customization",
+      title: "Looking for an ordering terminal?",
+      text: [
+        "For menu selection, billing and kitchen orders, visit the ",
+        { slug: "food-kiosk", label: "food ordering POS kiosk" },
+        " page.",
+      ],
+    },
   ],
   specifications: [
     { label: "Model Series", value: "Smart Buddy SB-PK-300 Smart Document Printing Kiosk" },
@@ -488,25 +593,47 @@ const printingKiosk = {
 const foodKiosk = {
   slug: "food-kiosk",
   title: "Food Kiosk",
+  searchTitle: "Food Ordering POS Kiosk Machine in Nashik",
+  searchDescription: "Let customers order, pay and collect a token at a Smart Buddy food kiosk. Check UPI, card payments and POS software compatibility for your Nashik outlet.",
   navLabel: "Food Kiosk",
   subtitle: "Interactive self-ordering, menu browsing & contactless payment kiosk",
   summary:
-    "The Smart Buddy Food Kiosk is an interactive self-ordering and POS payment station designed for Quick Service Restaurants (QSR), food courts, cafeterias, and theme parks. It streamlines order taking, reduces customer wait times, eliminates ordering errors, and boosts average order ticket size through intelligent digital upselling.",
+    "Aarya Innovtech’s Smart Buddy food kiosk lets customers browse a menu, customise an order and pay at the same touchscreen. It suits quick-service restaurants, food courts and canteens where the order counter and pickup point are separate.",
   image: "/imagesss/food kiosk.jpeg",
   imageAlt: "Food Kiosk",
   galleryImages: [{ src: "/imagesss/food kiosk.jpeg", alt: "Food Kiosk" }],
   heroPoints: [
-    "Vibrant 21.5\", 27\", or 32\" Full HD portrait touchscreen displaying rich visual menus",
-    "Integrated heavy-duty thermal receipt printer issuing instant order and token slips",
-    "Multi-payment acceptance: Dynamic UPI QR code, EMV Card POS, and NFC contactless",
-    "Seamless real-time integration with POS billing software and Kitchen Display Systems (KDS)",
-    "Intelligent digital upselling & combo suggestions increasing average order spend by 15-25%",
+    "21.5\", 27\" or 32\" Full HD portrait touchscreen",
+    "80 mm thermal receipt and token printer with automatic cutter",
+    "Dynamic UPI QR code, EMV card and NFC contactless payment options",
+    "Integration with compatible POS billing and kitchen display systems",
+    "Menu choices and order review before payment",
   ],
   infoCards: [
-    { type: "features", title: "Eliminate Queue Lines", text: "Guests browse, customize ingredients, and pay in under 60 seconds without standing in counter queues." },
-    { type: "applications", title: "Where It Can Be Installed", text: "QSR chains, mall food courts, corporate cafeterias, airport lounges, and university canteens." },
-    { type: "benefits", title: "Higher Average Spend", text: "Automated high-res imagery and combo add-on prompts consistently increase ticket size." },
-    { type: "customization", title: "Seamless Kitchen Sync", text: "Orders route directly to kitchen display screens (KDS) and printers with zero communication error." },
+    {
+      type: "features",
+      title: "From menu selection to kitchen order",
+      text: "A customer selects a dish, reviews the choices and confirms the total. After payment, the thermal printer issues a receipt or token. With a compatible kitchen display system, the kitchen team can see the order without entering it again.",
+    },
+    {
+      type: "applications",
+      title: "Which payments can the kiosk accept?",
+      text: "Payment options include a dynamic UPI QR code, card payments and contactless transactions. Tell us which payment provider your outlet uses so we can check the required terminal and software connections.",
+    },
+    {
+      type: "benefits",
+      title: "Will it work with our current POS?",
+      text: "Share your billing software, kitchen display system and a sample menu. Before rollout, test a complete order, including an item change, a payment and a printed token. Check that the kitchen receives the same items the customer selected.",
+    },
+    {
+      type: "customization",
+      title: "Choosing a screen for your outlet",
+      text: [
+        "Compare 21.5-inch, 27-inch and 32-inch displays against the space available and the number of items on each menu screen. For other applications, explore our ",
+        { slug: "computer-kiosk", label: "self-service kiosks" },
+        ".",
+      ],
+    },
   ],
   specifications: [
     { label: "Model Series", value: "Smart Buddy SB-FK-100 (Wall/Counter) / SB-FK-200 (Single/Dual Sided Pedestal)" },
@@ -542,19 +669,19 @@ const computerKiosk = {
   slug: "computer-kiosk",
   title: "Smart Buddy Self-Service Computer Kiosk",
   searchTitle: "Self-Service Kiosk Manufacturer in Nashik",
-  searchDescription: "Aarya Innovtech manufactures touchscreen kiosks in Nashik. Explore computer, ticket, health and water ATM kiosks and discuss your OEM configuration.",
+  searchDescription: "Choose a self-service kiosk for visitor registration, public services or information access. Compare touchscreen, printer and reader options in Nashik.",
   navLabel: "Kiosk",
   subItems: [
     { title: "Computer Kiosk", slug: "computer-kiosk" },
     { title: "Ticket Kiosk", slug: "ticket-kiosk" },
     { title: "Health Kiosk", slug: "health-kiosk" },
     { title: "Water ATM Kiosk", slug: "water-atm-kiosk" },
-    { title: "Point of Sale (POS) Kiosk", slug: "printing-kiosk" },
-    { title: "Food Kiosk", slug: "food-kiosk" },
+    { title: printingKiosk.title, slug: printingKiosk.slug },
+    { title: foodKiosk.title, slug: foodKiosk.slug },
   ],
   subtitle: "Industrial interactive information terminal, public service & OEM computing kiosk",
   summary:
-    "Aarya Innovtech manufactures Smart Buddy self-service kiosks in Nashik, Maharashtra. The touchscreen computer kiosk supports visitor registration, digital information lookup and civic services. Choose the display, enclosure and optional peripherals for your OEM application.",
+    "Aarya Innovtech manufactures Smart Buddy self-service kiosks in Nashik. A visitor can register at reception, look up public information or complete a service request on a touchscreen. The task determines which devices the kiosk needs.",
   image: productImage("computer-kiosk-product-1000x600.webp"),
   imageAlt: "Computer kiosk product",
   galleryImages: [
@@ -564,14 +691,26 @@ const computerKiosk = {
     "Industrial-grade All-in-One computing engine rated for 24/7 continuous operation",
     "High-durability Capacitive Touchscreen with IP65 front splash and dust proofing",
     "Heavy-duty 1.6mm - 2.0mm mild steel enclosure with high-security tamper locks",
-    "Custom peripheral bays: Fingerprint scanner, HD webcam, barcode scanner & printer",
+    "Custom peripheral bays for a fingerprint scanner, HD webcam, barcode scanner, printer, smart card reader or metal keyboard",
     "Centralized Remote Device Management (RDM) supporting over-the-air software updates",
   ],
   infoCards: [
     { type: "features", title: "24/7 Industrial Grade", text: "Built with commercial grade motherboards, solid-state storage, and silent heat dissipation." },
-    { type: "applications", title: "Where It Can Be Installed", text: "Smart city hubs, government e-Seva centers, airports, hospitals, and corporate receptions." },
+    {
+      type: "applications",
+      title: "Planning a kiosk installation in Nashik",
+      text: "Check where users will stand, how they will reach the screen and where staff can open the enclosure. A printer needs room for paper changes. A check-in terminal may need space for a reader and a camera.",
+    },
     { type: "benefits", title: "Vandal-Resistant Body", text: "Heavy gauge steel body with tamper locks protects all computing hardware in unmonitored areas." },
-    { type: "customization", title: "Custom OEM Integration", text: "Can be configured with fingerprint scanners, smart card readers, metal keyboards, or webcams." },
+    {
+      type: "customization",
+      title: "Can I use my existing software?",
+      text: [
+        "Share the application name, operating system and required connections. Our ",
+        { href: "/oem-manufacturing", label: "OEM team in Nashik" },
+        " can review the hardware you need before you order multiple units.",
+      ],
+    },
   ],
   specifications: [
     { label: "Model Series", value: "Smart Buddy SB-CK-100 (19\"-21.5\") / SB-CK-300 (32\"-55\" Large Format)" },
@@ -973,27 +1112,49 @@ const modularToilet = {
 const solidWasteComposter = {
   slug: "solid-waste-composter",
   title: "Composter for Solid Waste Management",
+  searchTitle: "Solid Waste Composting Machine for Wet Waste",
+  searchDescription: "Plan on-site composting for segregated food and garden waste. Compare solid waste composting machines from 50 to 2,000 kg per day for your site.",
   navLabel: "Solid Waste Composter",
-  subtitle: "Decentralized commercial composting machine for organic and wet solid waste conversion",
+  subtitle: "On-site processing for sorted food and garden waste",
   summary:
-    "Advanced decentralized composter designed for bulk solid waste processing. Converts organic wet waste, food leftovers, and garden scrap into rich pathogen-free compost within 24 to 36 hours with automated temperature and odor control.",
+    "Aarya Innovtech’s solid waste composting machine processes the biodegradable portion of waste at housing societies, campuses, vegetable markets and municipal collection points. The first step is to separate wet organic material at the source.",
   image: "/images/product-catalog/composter-solid-waste.jpeg",
   imageAlt: "Composter for Solid Waste Management",
   galleryImages: [
     { src: "/images/product-catalog/composter-solid-waste.jpeg", alt: "Composter for Solid Waste Management" },
   ],
   heroPoints: [
-    "Rapid 24 to 36 hour organic composting cycle using thermophilic aerobic decomposition",
-    "Heavy-duty internal shredder and dual-shaft mixing paddles for uniform processing",
-    "Odor-free operation with integrated bio-filter and exhaust air management",
-    "Continuous automated heating and moisture control for 85-90% volume reduction",
-    "Built with Stainless Steel 304 processing chambers to resist organic acids and corrosion",
+    "Segregated food and garden waste",
+    "Heavy-duty internal shredder and dual-shaft mixing paddles",
+    "Exhaust air management with a bio-filter",
+    "Automatic heating and moisture control",
+    "Stainless steel 304 processing chambers",
   ],
   infoCards: [
-    { type: "features", title: "Rapid Decomposition", text: "Accelerated aerobic digestion turns organic waste into nutrient-rich soil enricher in hours." },
-    { type: "applications", title: "Where It Can Be Installed", text: "Residential townships, corporate IT campuses, vegetable mandis, hotel kitchens, and municipal wards." },
-    { type: "benefits", title: "Up to 90% Volume Cut", text: "Reduces landfill hauling costs, carbon footprint, and municipal solid waste handling charges." },
-    { type: "customization", title: "Capacity Options", text: "Wide capacity spectrum starting from 50 kg/day up to 2,000 kg/day decentralized models." },
+    {
+      type: "features",
+      title: "What can go into the composter?",
+      text: "Food scraps, vegetable trimmings and suitable garden waste can form part of the daily input. Keep plastic packaging, glass, metal and other non-compostable items out of the collection bins. Confirm the mix of materials before selecting a machine.",
+    },
+    {
+      type: "applications",
+      title: "How the machine processes wet waste",
+      text: "An internal shredder breaks down the input. Mixing paddles distribute the material inside the chamber, while the controls manage heat and moisture. Ask about the processing cycle and any curing needed before the output is used.",
+    },
+    {
+      type: "benefits",
+      title: "What capacity does a collection point need?",
+      text: "The solid waste range covers 50 to 2,000 kg per day. Weigh the segregated organic material separately from dry recyclables and general refuse. For example, a site collecting 300 kg of total waste with 100 kg of suitable organic material should use the 100 kg figure as its starting point.",
+    },
+    {
+      type: "customization",
+      title: "Comparing equipment for an industrial canteen?",
+      text: [
+        "See the ",
+        { slug: "organic-waste-composter", label: "organic waste composter model list" },
+        " for daily capacities. For a shared collection site, include the number of collection points and pickup times in your enquiry.",
+      ],
+    },
   ],
   specifications: [
     { label: "Model Capacities", value: "50 kg, 100 kg, 250 kg, 500 kg, 1000 kg up to 2000 kg/day" },
@@ -1003,8 +1164,7 @@ const solidWasteComposter = {
     { label: "PLC Control", value: "Microcontroller / PLC automated panel with digital temperature & cycle display" },
   ],
   technicalDetails: [
-    "Continuous bio-enzyme thermophilic bacterial action destroys pathogenic microbes and weed seeds.",
-    "Integrated exhaust blower with activated carbon filter neutralizes all foul odors completely.",
+    "An exhaust blower and activated carbon filter manage exhaust air.",
     "Emergency safety limit switch stops mixing paddles immediately upon opening the top feeding door.",
   ],
   brochureUrl: brochureFiles.solidWasteComposter,
