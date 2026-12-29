@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { siteOrigin } from '../searchPages.js';
 
-const SEO = ({ title, description, canonical, product, noindex, type = 'website', image }) => {
+const SEO = ({ title, description, canonical, product, noindex, type = 'website', image, preloadImage }) => {
   const fullTitle = product?.appendBrand === false ? title : `${title} | Aarya Innovtech`;
   const url = canonical;
   const organization = {
@@ -11,6 +11,10 @@ const SEO = ({ title, description, canonical, product, noindex, type = 'website'
     name: 'Aarya Innovtech Pvt. Ltd.',
     url: siteOrigin + '/',
     logo: siteOrigin + '/images/aarya-innovtech-logo-640.png',
+    brand: [
+      { '@type': 'Brand', name: 'Smart Buddy' },
+      { '@type': 'Brand', name: 'Smart Womaniya', alternateName: 'स्मार्ट वुमानिया' },
+    ],
   };
   // These catalogue pages request a quote and publish no priced offer or customer rating/review.
   const entity = product ? {
@@ -41,6 +45,7 @@ const SEO = ({ title, description, canonical, product, noindex, type = 'website'
       )}
       
       <link rel="canonical" href={url} />
+      {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />

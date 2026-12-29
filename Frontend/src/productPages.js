@@ -349,11 +349,13 @@ const petBottleShredder = {
 
 const ticketKiosk = {
   slug: "ticket-kiosk",
+  searchTitle: "Ticket Kiosk for Self-Service Ticketing",
+  searchDescription: "Let visitors buy and print tickets at a Smart Buddy kiosk. Compare thermal printer sizes, QR validation and UPI or card payment options for your venue.",
   title: "Ticket Kiosk",
   navLabel: "Ticket Kiosk",
   subtitle: "Automated self-service ticketing and transit pass dispensing station",
   summary:
-    "Smart Buddy Ticket Kiosks provide a rugged, high-speed automated ticketing solution for public transit, monuments, amusement parks, and parking facilities. Equipped with an interactive multi-touch display, thermal receipt/ticket printer, optical barcode/QR scanner, and multiple payment acceptance modes.",
+    "Visitors can select a ticket on the Smart Buddy touchscreen, pay by UPI or card and collect a printed ticket. At stations, monuments and amusement parks, the kiosk can also scan a QR code or barcode from an existing booking.",
   image: "/imagesss/ticket kisok.jpeg",
   imageAlt: "Ticket Kiosk",
   galleryImages: [{ src: "/imagesss/ticket kisok.jpeg", alt: "Ticket Kiosk" }],
@@ -365,7 +367,7 @@ const ticketKiosk = {
     "Vandal-resistant CRCA steel cabinet with epoxy powder coating",
   ],
   infoCards: [
-    { type: "features", title: "Queue-Busting Speed", text: "Issues tickets in under 5 seconds, reducing counter congestion by up to 75%." },
+    { type: "features", title: "Ticket printing or visitor check-in?", text: ["Choose an 80 mm or 112 mm thermal printer to match your ticket format. For visitor registration, see the ", { slug: "computer-kiosk", label: "self-service computer kiosk" }, "."] },
     { type: "applications", title: "Applications", text: "Metro stations, bus terminals, railway stations, monuments, and theme parks." },
     { type: "benefits", title: "Payment Flexibility", text: "Accepts UPI Dynamic QR, debit/credit cards, and optional cash/coin acceptors." },
     { type: "customization", title: "Cloud Telemetry", text: "Live remote monitoring of machine health, ticket stock, and revenue analytics." },
@@ -403,11 +405,13 @@ const ticketKiosk = {
 
 const healthKiosk = {
   slug: "health-kiosk",
+  searchTitle: "Health Kiosk for Screening and Telemedicine",
+  searchDescription: "Explore the Smart Buddy health kiosk for clinics and public facilities. Review the screening equipment, video consultation setup and digital report options.",
   title: "Health Kiosk",
   navLabel: "Health Kiosk",
   subtitle: "Automated public health screening, vital signs and telemedicine station",
   summary:
-    "The Smart Buddy Health Kiosk is a comprehensive automated telemedicine and vital-screening station. It enables individuals to quickly check essential health indicators—including Blood Pressure, BMI, Pulse, SpO2, and Body Temperature—within 3 to 5 minutes, delivering instant printed and digital health reports.",
+    "The Smart Buddy Health Kiosk guides visitors through a series of measurements and provides a printed or digital report. Clinics and primary health centres can also use the camera and microphone for video consultations.",
   image: "/imagesss/health kiosk.jpeg",
   imageAlt: "Health Kiosk",
   galleryImages: [
@@ -416,16 +420,16 @@ const healthKiosk = {
   ],
   heroPoints: [
     "Automated checkup for Blood Pressure, SpO2, Pulse, BMI & Body Temperature",
-    "Clinically accurate medical-grade digital sensors with instant printed slips",
+    "Digital sensors and a built-in printer for a paper record of the readings",
     "Integrated Telemedicine consultation kit with HD camera and microphone",
     "Digital reports delivered instantly via WhatsApp, SMS, and secure cloud link",
-    "HIPAA-compliant encrypted architecture with multilingual voice guidance",
+    "Multilingual voice guidance for each step of the checkup",
   ],
   infoCards: [
-    { type: "features", title: "Rapid Vital Checkups", text: "Completes 6+ vital parameters in under 3 minutes with automated step-by-step guidance." },
+    { type: "features", title: "What does the kiosk measure?", text: "The station records blood pressure, pulse, oxygen saturation and temperature. It also calculates body mass index from height and weight." },
     { type: "applications", title: "Where It Can Be Installed", text: "Corporate campuses, primary healthcare centers (PHC), clinics, transit hubs, and gyms." },
     { type: "benefits", title: "Tele-Consultation Ready", text: "Connects patients directly to doctors via live video call with real-time vitals transmission." },
-    { type: "customization", title: "Medical-Grade Accuracy", text: "CE and ISO certified sensors calibrated for clinical-grade reliability." },
+    { type: "customization", title: "Planning your installation", text: "For video consultations, choose a spot where visitors can speak privately. Confirm connectivity and how visitors will receive their reports." },
   ],
   specifications: [
     { label: "Model Series", value: "Smart Buddy SB-HK-500 Telehealth Diagnostic Station" },
@@ -460,11 +464,13 @@ const healthKiosk = {
 
 const waterAtmKiosk = {
   slug: "water-atm-kiosk",
+  searchTitle: "Water ATM Kiosk for Drinking Water",
+  searchDescription: "Compare Smart Buddy drinking water kiosks for bus depots, stations and parks. Choose water capacity, refill sizes and coin, smart card or UPI payments.",
   title: "Water ATM Kiosk",
   navLabel: "Water ATM Kiosk",
   subtitle: "Automated 24/7 safe drinking water dispenser with multi-stage RO & smart payments",
   summary:
-    "The Smart Buddy Water ATM Kiosk is an automated, coin/card/UPI-operated drinking water dispensing station. It integrates advanced multi-stage Reverse Osmosis (RO) and Ultra-Violet (UV) purification with smart volumetric flow metering to supply pure, chilled drinking water at minimal cost.",
+    "The Smart Buddy Water ATM is a drinking water kiosk for stations, bus depots and public parks. Visitors can pay by coin, smart card or UPI to fill a cup, bottle or jar. The kiosk uses reverse osmosis and UV treatment and measures the volume of each refill.",
   image: "/imagesss/Water Atm kiosk.png",
   imageAlt: "Water ATM Kiosk",
   galleryImages: [{ src: "/imagesss/Water Atm kiosk.png", alt: "Water ATM Kiosk" }],
@@ -476,7 +482,7 @@ const waterAtmKiosk = {
     "GSM/GPRS IoT cloud controller reporting real-time TDS, water volume, and daily revenue",
   ],
   infoCards: [
-    { type: "features", title: "Pure & Certified Water", text: "Produces potable water conforming strictly to IS 10500 drinking water quality standards." },
+    { type: "features", title: "How much water does your site need?", text: "Estimate how many cups, bottles and jars visitors fill in your busiest hour. Use the total in litres to compare the 250, 500 and 1,000 litre-per-hour models." },
     { type: "applications", title: "Where It Can Be Installed", text: "Railway stations, bus depots, rural gram panchayats, pilgrimage centers, and public parks." },
     { type: "benefits", title: "Cashless & Coin Options", text: "Users can dispense water using coins (Rs. 1, 2, 5, 10), prepaid smart cards, or UPI QR." },
     { type: "customization", title: "Live GSM Telemetry", text: "Monitors TDS, total dispensing volume, filter replacement schedules, and revenue remotely." },
@@ -669,7 +675,7 @@ const computerKiosk = {
   slug: "computer-kiosk",
   title: "Smart Buddy Self-Service Computer Kiosk",
   searchTitle: "Self-Service Kiosk Manufacturer in Nashik",
-  searchDescription: "Choose a self-service kiosk for visitor registration, public services or information access. Compare touchscreen, printer and reader options in Nashik.",
+  searchDescription: "Compare Smart Buddy kiosk models for registration, public services and ticketing. Choose a touchscreen, printer or card reader with Aarya Innovtech in Nashik.",
   navLabel: "Kiosk",
   subItems: [
     { title: "Computer Kiosk", slug: "computer-kiosk" },
@@ -679,13 +685,13 @@ const computerKiosk = {
     { title: printingKiosk.title, slug: printingKiosk.slug },
     { title: foodKiosk.title, slug: foodKiosk.slug },
   ],
-  subtitle: "Industrial interactive information terminal, public service & OEM computing kiosk",
+  subtitle: "Touchscreen kiosk for visitor registration and public services",
   summary:
     "Aarya Innovtech manufactures Smart Buddy self-service kiosks in Nashik. A visitor can register at reception, look up public information or complete a service request on a touchscreen. The task determines which devices the kiosk needs.",
   image: productImage("computer-kiosk-product-1000x600.webp"),
-  imageAlt: "Computer kiosk product",
+  imageAlt: "Smart Buddy self-service computer kiosk",
   galleryImages: [
-    { src: productImage("computer-kiosk-product-1000x600.webp"), alt: "Computer kiosk product" },
+    { src: productImage("computer-kiosk-product-1000x600.webp"), alt: "Smart Buddy self-service computer kiosk" },
   ],
   heroPoints: [
     "Industrial-grade All-in-One computing engine rated for 24/7 continuous operation",
@@ -745,6 +751,8 @@ const computerKiosk = {
 
 const sanitaryVendingMachine = {
   slug: "sanitary-vending-machine",
+  searchTitle: "Sanitary Pad Vending Machine for Washrooms",
+  searchDescription: "Choose a wall-mounted sanitary pad vending machine for a school or public toilet. Compare pad capacity, payment options and how staff can check stock.",
   title: "Sanitary Vending Machine",
   navLabel: "Sanitary Vending Machine",
   subtitle: "Automated wall-mounted sanitary napkin dispenser for public, school & corporate restrooms",
@@ -799,6 +807,8 @@ const sanitaryVendingMachine = {
 
 const foodVendingMachine = {
   slug: "food-vending-machine",
+  searchTitle: "Food Vending Machine for Snacks and Drinks",
+  searchDescription: "Compare refrigerated food vending machines for packaged snacks and drinks. Plan tray sizes, payment options and stock monitoring for your site.",
   title: "Food Vending Machine",
   navLabel: "Food Vending Machine",
   subtitle: "Automated 24/7 refrigerated snacks, beverages & packaged foods dispenser",
@@ -853,6 +863,8 @@ const foodVendingMachine = {
 
 const vendingMachines = {
   slug: "vending-machines",
+  searchTitle: "Vending Machines for Food and Sanitary Pads",
+  searchDescription: "Explore Smart Buddy vending machines for public facilities, schools and workplaces. Choose a sanitary pad dispenser or a refrigerated snack and beverage unit.",
   title: "Vending Machines",
   navLabel: "Vending Machines",
   subItems: [
@@ -913,6 +925,8 @@ const vendingMachines = {
 
 const steelPortaCabin = {
   slug: "steel-porta-cabin",
+  searchTitle: "Steel Porta Cabin for Site Offices and Guards",
+  searchDescription: "Plan a prefabricated steel porta cabin for a site office or guard room. Check insulation, electrical fittings, interior layout and access for unloading.",
   title: "Steel Porta Cabin",
   navLabel: "Steel Porta Cabin",
   subtitle: "Heavy-duty prefabricated portable cabins for site offices, security & commercial shelters",
@@ -964,11 +978,13 @@ const steelPortaCabin = {
 
 const trafficPoliceBooths = {
   slug: "traffic-police-booths",
+  searchTitle: "Traffic Police Booths for Road Junctions",
+  searchDescription: "Choose a traffic police booth for a junction, toll plaza or checkpoint. Compare window visibility, canopy coverage, desk space and optional CCTV mounts.",
   title: "Traffic Police Booths",
   navLabel: "Traffic Police Booths",
   subtitle: "Ergonomic, high-visibility all-weather traffic control and surveillance kiosks",
   summary:
-    "Smart and durable Traffic Police Booths engineered to provide high visibility, weather protection, and comfort for traffic personnel. Equipped with 360-degree clear view windows, solar-ready power options, and sturdy steel construction.",
+    "Aarya Innovtech builds steel traffic police booths for road junctions, toll plazas and checkpoints. Windows on all sides give officers a view of approaching traffic. An insulated canopy shades the desk, which has lockable storage and charging points.",
   image: "/images/product-catalog/traffic-police-booths.png",
   imageAlt: "Traffic Police Booths",
   galleryImages: [
@@ -984,7 +1000,7 @@ const trafficPoliceBooths = {
   infoCards: [
     { type: "features", title: "High Visibility", text: "Bright reflective exterior styling with tinted safety glass for maximum road safety." },
     { type: "applications", title: "Where It Can Be Installed", text: "City road junctions, highway toll plazas, checkpoint barriers, VIP transit corridors, and parking zones." },
-    { type: "benefits", title: "Officer Comfort & Safety", text: "Shields officers from harsh heatwaves, heavy downpours, pollution, and high-decibel road noise." },
+    { type: "benefits", title: "How much space is available?", text: ["Measure the space for the booth and canopy, then check the view from the desk towards each lane. For a larger guard room or site office, compare the ", { slug: "steel-porta-cabin", label: "steel porta cabin" }, "."] },
     { type: "customization", title: "Smart Upgrades", text: "Options for PA speaker system, roof beacon light, solar inverter, and CCTV camera mounts." },
   ],
   specifications: [
@@ -1014,10 +1030,12 @@ const trafficPoliceBooths = {
 const portableToilet = {
   slug: "portable-toilet",
   title: "Portable Toilet",
+  searchTitle: "Portable Public Toilets for Events and Worksites",
+  searchDescription: "Plan temporary sanitation for an event or construction site. Compare portable toilet cabins with a holding tank, sewer connection or bio-digester.",
   navLabel: "Portable Toilet",
   subtitle: "Compact, relocatable hygienic public toilet units for events, construction & outdoor sites",
   summary:
-    "Heavy-duty Portable Toilet cabins fabricated with corrosion-resistant panels, integrated waste collection or bio-digester compatibility, and odor-free ventilation. Easy to transport, clean, and install anywhere without civil construction.",
+    "Portable public toilets can move between event venues or construction sites. Choose a holding tank where a sewer connection is unavailable, or ask about connecting the toilet to a bio-digester. The cabin has corrosion-resistant panels and ventilation openings.",
   image: "/images/product-catalog/portable-toilet.jpeg",
   imageAlt: "Portable Toilet",
   galleryImages: [
@@ -1063,10 +1081,12 @@ const portableToilet = {
 const modularToilet = {
   slug: "modular-toilet",
   title: "Modular Toilet",
+  searchTitle: "Modular Public Toilet Blocks for Schools and Parks",
+  searchDescription: "Compare modular public toilets with 2 to 10 cubicles, accessible layouts and water-saving fittings for schools, municipal parks and bus terminals.",
   navLabel: "Modular Toilet",
   subtitle: "Pre-engineered modular toilet blocks with scalable cubicles and modern sanitation fittings",
   summary:
-    "Modular Toilet complexes designed for municipal corporations, schools, tourist destinations, and commercial campuses. Features scalable multi-seat cubicle configurations, low water consumption fixtures, and durable stainless steel or composite finishes.",
+    "A modular toilet block lets several people use the facilities at once. For public toilets at a school, park or bus terminal, choose the number of cubicles based on peak demand. Layouts can include accessible cubicles, water-saving taps and stainless steel fittings.",
   image: "/images/product-catalog/modular-toilet.jpeg",
   imageAlt: "Modular Toilet",
   galleryImages: [
@@ -1181,6 +1201,8 @@ const solidWasteComposter = {
 
 const platformTrolley = {
   slug: "platform-trolley",
+  searchTitle: "Industrial Platform Trolley, 250 to 1,500 kg",
+  searchDescription: "Choose a platform trolley by load, deck size and wheel type. Compare mild steel and stainless steel options for warehouses, workshops and stockrooms.",
   title: "Platform Trolley",
   navLabel: "Platform Trolley",
   subtitle: "Heavy-duty material handling industrial platform trolleys for warehouses & workshops",
@@ -1230,6 +1252,8 @@ const platformTrolley = {
 
 const stainlessSteelShelfRack = {
   slug: "stainless-steel-shelf-rack",
+  searchTitle: "Stainless Steel Shelf Racks for Storage",
+  searchDescription: "Compare stainless steel shelf racks for commercial kitchens and cleanrooms. Choose the number of tiers, shelf style and load per shelf.",
   title: "Stainless Steel Shelf Rack",
   navLabel: "SS Shelf Rack",
   subtitle: "Rust-proof commercial grade SS 304 tiered storage shelving systems",
@@ -1279,6 +1303,8 @@ const stainlessSteelShelfRack = {
 
 const kitchenStorageRacks = {
   slug: "kitchen-storage-racks",
+  searchTitle: "Commercial Kitchen Equipment and Storage Racks",
+  searchDescription: "Plan storage for pots, trays and utensils with stainless steel kitchen racks. Explore dough kneaders, flour mills and vegetable cutters for food preparation.",
   title: "Kitchen Equipment",
   navLabel: "Kitchen Equipment",
   subItems: [
@@ -1335,6 +1361,8 @@ const kitchenStorageRacks = {
 
 const heavyDutyStorageRacks = {
   slug: "heavy-duty-storage-racks",
+  searchTitle: "Heavy Duty Storage Racks for Warehouses",
+  searchDescription: "Compare steel storage racks for pallets and warehouse stock. Plan bay dimensions, shelf spacing and load capacity around the goods you handle.",
   title: "Heavy Duty Storage Racks",
   navLabel: "Heavy Duty Racks",
   subtitle: "High-capacity warehouse industrial pallet and cargo racking systems",
@@ -1384,6 +1412,8 @@ const heavyDutyStorageRacks = {
 
 const doughKneader = {
   slug: "dough-kneader",
+  searchTitle: "Commercial Dough Kneader for Bakeries",
+  searchDescription: "Choose a commercial dough kneader for a bakery or canteen. Compare batch sizes, bowl material, motor options and controls for mixing flour and water.",
   title: "Dough Kneader",
   navLabel: "Dough Kneader",
   subtitle: "Commercial high-torque flour dough kneading machines for bakeries, mess & food units",
@@ -1433,11 +1463,13 @@ const doughKneader = {
 
 const attaChakki = {
   slug: "atta-chakki",
+  searchTitle: "Commercial Atta Chakki and Flour Mill",
+  searchDescription: "Compare commercial atta chakki models for wheat, maize and millet. Choose a flour mill by hourly output, grinding mechanism and available power supply.",
   title: "Atta Chakki",
   navLabel: "Atta Chakki",
   subtitle: "Commercial and industrial grain pulverizing flour mill machines",
   summary:
-    "Commercial grade Atta Chakki / Flour Mill engineered for continuous, cool-grinding of wheat, grains, and spices. Features heavy-duty stone/cutter options, low power consumption, minimal nutrient loss, and vibration-damped construction.",
+    "A commercial atta chakki mills wheat, maize, millet and other grains into flour. To choose a flour mill for a shop or canteen, start with the kilograms of flour you need each hour, the fineness you want and the power supply at your site.",
   image: "/images/product-catalog/atta-chakki.png",
   imageAlt: "Atta Chakki",
   galleryImages: [
@@ -1453,8 +1485,8 @@ const attaChakki = {
   infoCards: [
     { type: "features", title: "High Grinding Output", text: "Continuously produces fine, uniform flour with adjustable fineness settings." },
     { type: "applications", title: "Where It Can Be Installed", text: "Commercial flour mills, grocery store kiosks, institutional canteens, and agro-processing units." },
-    { type: "benefits", title: "Nutrient Retention", text: "Controlled grinding temperature prevents burning the flour, keeping vitamins intact." },
-    { type: "customization", title: "Motor Capacities", text: "Ranges from 3 HP commercial units to 15+ HP industrial milling machines." },
+    { type: "benefits", title: "Flour or spice powder?", text: ["For flour, compare stone discs and steel cutters. To grind dry spices to a specific mesh size, see the ", { slug: "pulverizer", label: "industrial pulverizer" }, "."] },
+    { type: "customization", title: "Motor and power supply", text: "Check whether the site has single-phase or three-phase power before selecting a motor for your required hourly output." },
   ],
   specifications: [
     { label: "Grinding Capacity", value: "30 kg/hr, 50 kg/hr, 100 kg/hr up to 300 kg/hr" },
@@ -1482,6 +1514,8 @@ const attaChakki = {
 
 const vegetableCutter = {
   slug: "vegetable-cutter",
+  searchTitle: "Commercial Vegetable Cutter and Slicer",
+  searchDescription: "Compare vegetable cutters for canteens and commercial kitchens. Match the blades and feed hopper to the vegetables, cut size and hourly output you need.",
   title: "Vegetable Cutter",
   navLabel: "Vegetable Cutter",
   subtitle: "High-speed multi-function commercial vegetable cutting and slicing machines",
@@ -1531,6 +1565,8 @@ const vegetableCutter = {
 
 const pulverizer = {
   slug: "pulverizer",
+  searchTitle: "Industrial Pulverizer for Spices and Grains",
+  searchDescription: "Compare pulverizers for grinding dry spices, pulses and grains. Select the screen size, motor and hourly output for your food processing unit.",
   title: "Pulverizer",
   navLabel: "Pulverizer",
   subtitle: "Heavy-duty commercial & industrial impact grinding pulverizer machines",
@@ -1551,7 +1587,7 @@ const pulverizer = {
   infoCards: [
     { type: "features", title: "Impact Micro-Grinding", text: "Delivers uniform, fine powder consistency with minimal heat buildup to protect natural color and aroma." },
     { type: "applications", title: "Where It Can Be Installed", text: "Commercial spice processing units, food manufacturing plants, grain flour mills, ayurvedic medicine production, and bulk commercial kitchens." },
-    { type: "benefits", title: "Continuous High Output", text: "Heavy-duty construction supports non-stop multi-shift operation with rapid hourly processing throughput." },
+    { type: "benefits", title: "Choosing a screen", text: ["Specify the ingredient and the mesh size you need for the finished powder. For a mill dedicated to wheat flour, compare the ", { slug: "atta-chakki", label: "commercial atta chakki" }, "."] },
     { type: "customization", title: "Capacity Options", text: "Available in 2 HP, 3 HP, 5 HP, 7.5 HP, 10 HP up to 25+ HP industrial processing capacities." },
   ],
   specifications: [

@@ -7,9 +7,12 @@ import {
   FileText,
   Home,
   Images,
+  Landmark,
   PackageCheck,
+  Printer,
   Settings,
   SlidersHorizontal,
+  Ticket,
   Users,
   Wrench,
   X,
@@ -18,6 +21,7 @@ import { productPages, productPageList, quoteButtonLabel } from "./productPages.
 import { productPath } from "./searchPages.js";
 import { deduplicateImages } from "./utils/galleryUtils.js";
 import SiteLink from "./components/SiteLink.jsx";
+import CatalogImage from "./components/CatalogImage.jsx";
 
 const infoIcons = {
   features: Settings,
@@ -51,6 +55,7 @@ const concreteKitchen = [
   "dough-kneader",
   "atta-chakki",
   "vegetable-cutter",
+  "pulverizer",
 ];
 
 const kioskSlugs = [...concreteKiosks, "computer-kiosk"];
@@ -155,7 +160,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
         <div className="container product-category-hero-grid">
           <div className="product-category-media" data-reveal>
             <figure className="product-category-main-image">
-              <img src={activeImage.src} alt={activeImage.alt} loading="eager" decoding="async" fetchpriority="high" />
+              <CatalogImage src={activeImage.src} alt={activeImage.alt} loading="eager" decoding="async" fetchpriority="high" />
             </figure>
             {galleryImages.length > 1 && (
               <div className="product-category-thumbs" aria-label={`${product.title} images`}>
@@ -166,7 +171,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
                     onClick={() => setActiveImage(image)}
                     key={image.id || image.src}
                   >
-                    <img src={image.src} alt="" loading="lazy" decoding="async" />
+                    <CatalogImage src={image.src} alt="" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
@@ -245,16 +250,16 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
 
       {product.slug === "electronic-eco-toilet" && (
         <section className="product-category-info">
-          <div className="container product-category-info-grid">
-            <article className="product-category-info-card">
-              {/* Reserve the card's icon column so the model list uses the text column. */}
-              <span aria-hidden="true" />
-              <div>
-                <h2>Which E2T entry option should we choose?</h2>
-                <ul>{product.specifications.filter(spec => spec.label === "Toilet Model").map(spec => <li key={spec.value}>{spec.value}</li>)}</ul>
-                <p>Choose SB-E2T-MDL1 for push-button entry. The MDL2 and MDL3 models support token or coin access. For sites that need smart cards as well as coins, compare MDL4 and MDL5.</p>
-                <SiteLink href="/contact" data-quote>{quoteButtonLabel}</SiteLink>
-              </div>
+          <div className="container product-entry-options">
+            <article>
+              <h2>Which E2T entry option should we choose?</h2>
+              <ul>
+                {product.specifications.filter(spec => spec.label === "Toilet Model").map(spec => (
+                  <li key={spec.value}>{spec.value}</li>
+                ))}
+              </ul>
+              <p>Choose SB-E2T-MDL1 for push-button entry. The MDL2 and MDL3 models support token or coin access. For sites that need smart cards as well as coins, compare MDL4 and MDL5.</p>
+              <SiteLink href="/contact" data-quote>{quoteButtonLabel}</SiteLink>
             </article>
             <figure className="installation-example">
               <img src="/new%20images/11-eco-toilet-ranchi-twin-1200x800.jpg" alt="Twin electronic eco toilet installation in Ranchi" width="1200" height="800" loading="lazy" />
@@ -265,18 +270,35 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
       )}
 
       {product.slug === "computer-kiosk" && (
-        <section className="product-category-info">
+        <section className="kiosk-guide" aria-labelledby="kiosk-guide-title">
           <div className="container">
-            <h2>Which kiosk should I choose?</h2>
-            <ul>
-              <li>For visitor registration, consider a touchscreen and a webcam if the application needs a photograph.</li>
-              <li>For a government service centre, match the card reader, scanner or printer to the documents people use.</li>
-              <li>For tickets and passes, compare the <SiteLink href="/products/ticket-kiosk" onNavigate={() => onNavigateProduct("ticket-kiosk")}>ticket kiosk</SiteLink> and its payment options.</li>
-              <li>For a canteen, use a <SiteLink href="/products/food-kiosk" onNavigate={() => onNavigateProduct("food-kiosk")}>food ordering POS kiosk</SiteLink>. For documents, choose a <SiteLink href={productPath("printing-kiosk")} onNavigate={() => onNavigateProduct("printing-kiosk")}>self-service printing kiosk</SiteLink>.</li>
-              {product.subItems.filter(item => item.slug === "health-kiosk" || item.slug === "water-atm-kiosk").map(item => (
-                <li key={item.slug}><SiteLink href={`/products/${item.slug}`} onNavigate={() => onNavigateProduct(item.slug)}>{item.title}</SiteLink></li>
-              ))}
+            <h2 id="kiosk-guide-title">Which kiosk should I choose?</h2>
+            <ul className="kiosk-guide-options">
+              <li>
+                <Users size={22} aria-hidden="true" />
+                <p>For <strong>visitor registration</strong>, consider a touchscreen and a webcam if the application needs a photograph.</p>
+              </li>
+              <li>
+                <Landmark size={22} aria-hidden="true" />
+                <p>For a <strong>government service centre</strong>, match the card reader, scanner or printer to the documents people use.</p>
+              </li>
+              <li>
+                <Ticket size={22} aria-hidden="true" />
+                <p>For <strong>tickets and passes</strong>, compare the <SiteLink href={productPath("ticket-kiosk")} onNavigate={() => onNavigateProduct("ticket-kiosk")}>ticket kiosk</SiteLink> and its payment options.</p>
+              </li>
+              <li>
+                <Printer size={22} aria-hidden="true" />
+                <p>For a <strong>canteen</strong>, use a <SiteLink href={productPath("food-kiosk")} onNavigate={() => onNavigateProduct("food-kiosk")}>food ordering POS kiosk</SiteLink>. For <strong>documents</strong>, choose a <SiteLink href={productPath("printing-kiosk")} onNavigate={() => onNavigateProduct("printing-kiosk")}>self-service printing kiosk</SiteLink>.</p>
+              </li>
             </ul>
+            <nav className="kiosk-guide-links" aria-label="Additional kiosk types">
+              <span>Also explore</span>
+              {product.subItems.filter(item => item.slug === "health-kiosk" || item.slug === "water-atm-kiosk").map(item => (
+                <SiteLink key={item.slug} href={productPath(item.slug)} onNavigate={() => onNavigateProduct(item.slug)}>
+                  {item.title} <ArrowRight size={16} aria-hidden="true" />
+                </SiteLink>
+              ))}
+            </nav>
           </div>
         </section>
       )}
@@ -323,7 +345,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
           <div className="product-category-more-grid">
             {otherProducts.map((item) => (
               <SiteLink href={productPath(item.slug)} onNavigate={() => onNavigateProduct(item.slug)} key={item.slug}>
-                <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+                <CatalogImage src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
                 <span>{item.subtitle}</span>
                 <strong>{item.title}</strong>
               </SiteLink>

@@ -4,6 +4,7 @@ import SEO from "./components/SEO.jsx";
 import AnalyticsSettings from "./components/AnalyticsSettings.jsx";
 import { trackEnquiry } from "./analytics.js";
 import SiteLink from "./components/SiteLink.jsx";
+import CatalogImage from "./components/CatalogImage.jsx";
 import ZoomablePhoto from "./components/ZoomablePhoto.jsx";
 import { getPageDetails, previousProductPaths, productPath, productsByPath } from "./searchPages.js";
 import OemPage from "./OemPage.jsx";
@@ -20,6 +21,7 @@ import {
   Droplets,
   Facebook,
   Factory,
+  FileText,
   Instagram,
   Leaf,
   Linkedin,
@@ -229,8 +231,8 @@ function WhatsAppIcon({ size = 22 }) {
 }
 
 const aaryaInnovtechLogo = "/images/aarya-innovtech-logo-640.png";
-const aaryaInnovtechHeaderLogo = "/images/aarya-innovtech-navbar-tight.png";
-const heroBackgroundImage = "/media/hero/beach-toilet-hero.jpg";
+const aaryaInnovtechHeaderLogo = "/images/aarya-innovtech-navbar-tight.webp";
+const heroBackgroundImage = "/media/hero/beach-toilet-hero.webp";
 const newImage = (file) => `/new%20images/${file}`;
 const productImage = (file) => `/media/products/product-page-images/${file}`;
 
@@ -506,13 +508,8 @@ const preloadRouteBundle = (routeKey) => {
 };
 
 const preloadHomeAssets = () => {
-  [
-    aaryaInnovtechLogo,
-    aaryaInnovtechHeaderLogo,
-    heroBackgroundImage,
-    heroSlides[0]?.image,
-    (products[0]?.heroImage || products[0]?.image),
-  ].forEach(preloadImageAsset);
+  preloadImageAsset(heroBackgroundImage);
+  preloadImageAsset(products[0]?.heroImage || products[0]?.image);
 };
 
 const solutionJourneys = [
@@ -1247,18 +1244,6 @@ function App({ initialPath } = {}) {
   }, [prefersReducedMotion]);
 
   useEffect(() => {
-    if (!introReady) {
-      return undefined;
-    }
-
-    const cancelIdleWork = scheduleIdleTask(() => {
-      preloadHomeAssets();
-    });
-
-    return cancelIdleWork;
-  }, [introReady]);
-
-  useEffect(() => {
     const recoverFromRouteImportError = (error) => {
       if (isRouteImportError(error)) {
         reloadForFreshRouteAssets();
@@ -1739,7 +1724,7 @@ function App({ initialPath } = {}) {
   };
 
   const navigateToNewArrivals = () => {
-    preloadHomeAssets();
+    preloadImageAsset(newArrivalProduct.image);
     setMenuOpen(false);
     setProductMenuOpen(false);
 
@@ -1829,7 +1814,7 @@ function App({ initialPath } = {}) {
   return (
     <LazyMotion features={domAnimation}>
       <>
-        <SEO {...seoProps} />
+        <SEO {...seoProps} preloadImage={pagePath === "/" ? heroBackgroundImage : undefined} />
         {loaderVisible && !initialPath ? (
           <div className={`site-loader ${siteLoading ? "" : "is-hidden"}`} role="status" aria-label="Loading Aarya Innovtech website">
             <div className="site-loader-panel">
@@ -2036,7 +2021,7 @@ function App({ initialPath } = {}) {
                         <div className="hero-overlay" />
                         {isSmallScreen && (
                           <div className="hero-mobile-product-bg" aria-hidden="true">
-                            <img
+                            <CatalogImage
                               src={featuredProductImage}
                               alt=""
                               loading="lazy"
@@ -2061,7 +2046,7 @@ function App({ initialPath } = {}) {
                               <SiteLink className="button primary" href="/products/electronic-eco-toilet" onNavigate={() => navigateToProduct("electronic-eco-toilet")}>
                                 Explore electronic toilets <ArrowRight size={18} />
                               </SiteLink>
-                              <SiteLink className="button glass" href="/contact" onNavigate={() => scrollToSection("contact")}>
+                              <SiteLink className="button glass" href="/contact" data-quote onNavigate={() => scrollToSection("contact")}>
                                 {quoteButtonLabel}
                               </SiteLink>
                             </m.div>
@@ -2106,7 +2091,7 @@ function App({ initialPath } = {}) {
                               >
                                 <span className="hero-featured-glow" aria-hidden="true" />
                                 <span className="hero-featured-curtain" key={featuredProductImage}>
-                                  <img
+                                  <CatalogImage
                                     src={featuredProductImage}
                                     alt={featuredProduct.title}
                                     loading={activeFeaturedIndex === 0 ? "eager" : "lazy"}
@@ -2130,7 +2115,7 @@ function App({ initialPath } = {}) {
                                   aria-label={`Show ${product.title} in featured product carousel`}
                                   key={product.title}
                                 >
-                                  <img src={product.thumb ?? product.image} alt="" loading="lazy" decoding="async" />
+                                  <CatalogImage src={product.thumb ?? product.image} alt="" loading="lazy" decoding="async" />
                                   <strong>{product.title}</strong>
                                   <ArrowRight size={16} />
                                 </button>
@@ -2178,48 +2163,55 @@ function App({ initialPath } = {}) {
                       </section>
 
                       <section className="section about" id="company-overview">
-                        <div className="container about-grid">
-                          <div className="about-visual" data-reveal="from-left">
-                            <div className="about-image">
-                              <img src={newImage("11-eco-toilet-ranchi-twin-1200x800.jpg")} alt="Installed electronic eco toilets" loading="lazy" decoding="async" />
+                        <div className="container">
+                          <div className="about-grid">
+                            <div className="about-copy" data-reveal="from-right">
+                              <span className="eyebrow"><Building2 size={15} aria-hidden="true" /> Public sanitation</span>
+                              <h2>Which public toilet suits your site?</h2>
                             </div>
-                            <div className="experience-badge">
-                              <strong>2019</strong>
-                              <span>OEM since</span>
+                            <div className="about-visual" data-reveal="from-left">
+                              <div className="about-image">
+                                <img src={newImage("11-eco-toilet-ranchi-twin-1200x800.jpg")} alt="Installed electronic eco toilets" width="1200" height="800" loading="lazy" decoding="async" />
+                              </div>
+                              <div className="experience-badge">
+                                <strong>2019</strong>
+                                <span>OEM since</span>
+                              </div>
                             </div>
-                          </div>
-                          <div className="about-copy" data-reveal="from-right">
-                            <span className="eyebrow"><Building2 size={15} /> Public toilet options</span>
-                            <h2>Which public toilet suits your site?</h2>
-                            <ul className="lead">
-                              <li><SiteLink href="/products/electronic-eco-toilet" onNavigate={() => navigateToProduct("electronic-eco-toilet")}>Electronic eco toilets</SiteLink> combine automatic flushing and floor cleaning with a choice of entry controls. They suit public sites where operators need to manage access throughout the day.</li>
-                              <li><SiteLink href="/products/modular-toilet" onNavigate={() => navigateToProduct("modular-toilet")}>Modular toilet blocks</SiteLink> can include accessible cubicles alongside other facilities at a school, municipal park or transport terminal.</li>
-                              <li><SiteLink href="/products/portable-toilet" onNavigate={() => navigateToProduct("portable-toilet")}>Portable toilets</SiteLink> can move between locations as an event schedule or construction project changes.</li>
+                            <ul className="about-options" data-reveal="from-right">
+                              <li>
+                                <CheckCircle2 size={20} aria-hidden="true" />
+                                <span><SiteLink href="/products/electronic-eco-toilet" onNavigate={() => navigateToProduct("electronic-eco-toilet")}>Smart Buddy electronic eco toilets</SiteLink> combine automatic flushing and floor cleaning with a choice of entry controls. They suit public sites where operators need to manage access throughout the day.</span>
+                              </li>
+                              <li>
+                                <CheckCircle2 size={20} aria-hidden="true" />
+                                <span><SiteLink href="/products/modular-toilet" onNavigate={() => navigateToProduct("modular-toilet")}>Modular toilet blocks</SiteLink> can include accessible cubicles alongside other facilities at a school, municipal park or transport terminal.</span>
+                              </li>
+                              <li>
+                                <CheckCircle2 size={20} aria-hidden="true" />
+                                <span><SiteLink href="/products/portable-toilet" onNavigate={() => navigateToProduct("portable-toilet")}>Portable toilets</SiteLink> can move between locations as an event schedule or construction project changes.</span>
+                              </li>
                             </ul>
-                            <h2>Public toilet installations in Maharashtra</h2>
-                            <p>
-                              Our installation map includes Kalwan and Trimbakeshwar in Nashik district. For a new location, start with the number of people likely to arrive at the busiest time. A bus stand may need several cubicles at once, while a smaller site may need a single unit with controlled entry.
-                            </p>
-                            <div className="about-points">
-                              <div>
-                                <BadgeCheck size={21} />
-                                <div>
-                                  <h2>Equipment for a shared public site</h2>
-                                  <p>
-                                    Planning a bus terminal or visitor facility? Our <SiteLink href="/oem-manufacturing">Nashik manufacturing team</SiteLink> also builds <SiteLink href="/products/computer-kiosk" onNavigate={() => navigateToProduct("computer-kiosk")}>self-service kiosks</SiteLink> for information desks, <SiteLink href="/products/pet-bottle-shredder" onNavigate={() => navigateToProduct("pet-bottle-shredder")}>reverse vending machines</SiteLink> for bottle returns and <SiteLink href="/products/organic-waste-composter" onNavigate={() => navigateToProduct("organic-waste-composter")}>organic waste composters</SiteLink> for food courts.
-                                  </p>
-                                </div>
-                              </div>
-                              <div>
-                                <Factory size={21} />
-                                <div>
-                                  <h2>What do you need for a quotation?</h2>
-                                  <p>
-                                    Share the location, expected daily use, available space and water supply. Tell us whether the site has a sewer connection so we can discuss the layout and any need for an <SiteLink href="/products/bio-digester" onNavigate={() => navigateToProduct("bio-digester")}>on-site bio-digester</SiteLink>.
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
+                          </div>
+                          <div className="about-points" data-reveal>
+                            <article>
+                              <h2><MapPin size={23} aria-hidden="true" />Public toilet installations in Maharashtra</h2>
+                              <p>
+                                Our installation map includes Kalwan and Trimbakeshwar in Nashik district. In Nashik city, <SiteLink href="/achievements" onNavigate={navigateToAchievements}>Smart Womaniya</SiteLink> combines public toilets for women with small retail stalls. For a new site, consider peak demand. A bus stand may need several cubicles at once, while a smaller site may need a single unit with controlled entry.
+                              </p>
+                            </article>
+                            <article>
+                              <h2><Monitor size={23} aria-hidden="true" />Kiosks and equipment for public sites</h2>
+                              <p>
+                                Planning a bus terminal or visitor facility? Our <SiteLink href="/oem-manufacturing">Nashik manufacturing team</SiteLink> also builds <SiteLink href="/products/computer-kiosk" onNavigate={() => navigateToProduct("computer-kiosk")}>Smart Buddy self-service kiosks</SiteLink> for information desks, <SiteLink href="/products/pet-bottle-shredder" onNavigate={() => navigateToProduct("pet-bottle-shredder")}>reverse vending machines</SiteLink> for bottle returns and <SiteLink href="/products/organic-waste-composter" onNavigate={() => navigateToProduct("organic-waste-composter")}>organic waste composters</SiteLink> for food courts.
+                              </p>
+                            </article>
+                            <article>
+                              <h2><FileText size={23} aria-hidden="true" />What do you need for a quotation?</h2>
+                              <p>
+                                Share the location, expected daily use, available space and water supply. Tell us whether the site has a sewer connection so we can discuss the layout and any need for an <SiteLink href="/products/bio-digester" onNavigate={() => navigateToProduct("bio-digester")}>on-site bio-digester</SiteLink>.
+                              </p>
+                            </article>
                           </div>
                         </div>
                       </section>
@@ -2249,7 +2241,7 @@ function App({ initialPath } = {}) {
                                         key={`${groupIndex}-${product.title}`}
                                       >
                                         <span className="product-spotlight-tag"><Icon size={15} /> {product.tag}</span>
-                                        <img src={product.image} alt={isDuplicate ? "" : product.title} loading="lazy" decoding="async" />
+                                        <CatalogImage src={product.image} alt={isDuplicate ? "" : product.title} loading="lazy" decoding="async" />
                                         <span className="product-spotlight-name">
                                           <strong>{product.title}</strong>
                                           <em>View product <ArrowRight size={15} /></em>
@@ -2350,7 +2342,7 @@ function App({ initialPath } = {}) {
                                 data-reveal="card"
                                 key={item.title}
                               >
-                                <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+                                <CatalogImage src={item.image} alt={item.title} loading="lazy" decoding="async" />
                                 <span className="project-gallery-index">{String(index + 1).padStart(2, "0")}</span>
                                 <span className="project-gallery-expand">
                                   {item.type === "video" ? <PlayCircle size={16} /> : <Maximize2 size={15} />}
@@ -2607,7 +2599,7 @@ function App({ initialPath } = {}) {
               </div>
               <span className="solution-tag">{selectedProduct.tag}</span>
               <h2 id="modal-title">{selectedProduct.title}</h2>
-              {selectedProduct.image && <img className="modal-product-image" src={selectedProduct.image} alt={selectedProduct.title} loading="lazy" decoding="async" />}
+              {selectedProduct.image && <CatalogImage className="modal-product-image" src={selectedProduct.image} alt={selectedProduct.title} loading="lazy" decoding="async" />}
               <p>{selectedProduct.text}</p>
               <div className="modal-features">
                 {selectedProduct.features.map((feature) => (

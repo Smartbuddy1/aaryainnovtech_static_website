@@ -89,15 +89,15 @@ const rawAchievementSections = [  {
   {
     id: "divya-marathi-feature",
     eyebrow: "Newspaper feature",
-    title: "Smart Vending initiative featured in Divya Marathi",
+    title: "Smart Womaniya public toilets for women in Nashik",
     location: "Nashik",
     date: "30 November 2026",
     icon: BookOpen,
     hero: imagePath("BTG", "WhatsApp Image 2026-12-24 at 11.26.01 AM.jpeg"),
-    heroAlt: "Divya Marathi newspaper feature about the Smart Vending initiative for women",
+    heroAlt: "Divya Marathi report showing a Smart Womaniya facility and its adjoining stall in Nashik",
     summary:
-      "Divya Marathi features the Smart Vending initiative, which brings sanitation facilities and livelihood opportunities to women in public spaces.",
-    highlights: ["Divya Marathi newspaper coverage", "Women's sanitation facilities", "Livelihood opportunities"],
+      "Divya Marathi reports on Smart Womaniya (स्मार्ट वुमानिया), an initiative that combines an electronic eco toilet and a powder room with a stall where women can earn an income selling refreshments and everyday goods.",
+    highlights: ["Featured in Divya Marathi", "Balasaheb Thackeray Garden, Gangapur Road", "Anant Kanhere Maidan, Nashik"],
     images: [],
   },
   {
@@ -209,10 +209,10 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
             <span className="eyebrow light">
               <Award size={15} /> Achievements
             </span>
-            <h1>Recognitions, public programs, and community impact moments.</h1>
+            <h1>Awards and community projects</h1>
             <p>
-              Aarya Innovtech's achievement story is organized here by context:
-              forum recognition, student programs, industry awards, institute mentoring, and professional dialogue.
+              Read about Smart Womaniya and women's access to public sanitation in Nashik.
+              Explore Aarya Innovtech's awards, certifications and work with students.
             </p>
             <div className="achievements-page-actions">
               <button className="button primary" type="button" onClick={() => scrollToEvent(achievementSections[0].id)}>
@@ -240,7 +240,7 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
             </div>
             <div className="achievements-page-panel-note">
               <Building2 size={18} />
-              <p>The strongest non-repeated images are grouped by event context for a cleaner Achievement page.</p>
+              <p>Open a photograph to read the original newspaper report or zoom in on a certificate.</p>
             </div>
           </aside>
         </div>
@@ -253,11 +253,10 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
               <span className="eyebrow">
                 <BadgeCheck size={15} /> Featured moments
               </span>
-              <h2>Achievement stories grouped by event context.</h2>
+              <h2>Certificates, press coverage and awards</h2>
             </div>
             <p>
-              Each section below uses the images from the matching program, so visitors can
-              quickly understand what kind of recognition or interaction took place.
+              Select a title to see the story behind each photograph or newspaper clipping.
             </p>
           </div>
 

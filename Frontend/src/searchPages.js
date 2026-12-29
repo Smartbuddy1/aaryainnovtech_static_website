@@ -5,10 +5,10 @@ export const siteOrigin = "https://aaryainnovtech.com";
 const pages = {
   "/": ["Public Toilet Manufacturer in Nashik, Maharashtra", "Compare Smart Buddy electronic, modular and portable public toilets from Aarya Innovtech in Nashik. Choose a layout and request a quote for your site."],
   "/oem-manufacturing": ["OEM Manufacturing in Nashik | Sanitation Equipment & Kiosks", "Explore Aarya Innovtech's Nashik OEM manufacturing capabilities for public toilets, organic waste composters and configurable self-service kiosks."],
-  "/about": ["About Aarya Innovtech and Smart Buddy", "Meet the Nashik manufacturer behind Smart Buddy public sanitation and waste management equipment."],
+  "/about": ["Smart Buddy Public Toilets and Kiosks", "Meet Aarya Innovtech, the Nashik manufacturer behind Smart Buddy public toilets and self-service kiosks. Learn about Smart Womaniya for women in Nashik."],
   "/clients": ["Clients and Public-Sector Projects", "Explore organizations and public bodies using Aarya Innovtech equipment."],
   "/gallery": ["Installation Photos and Videos", "See Smart Buddy electronic toilet installations, public utility kiosks and equipment in use."],
-  "/achievements": ["Awards and Recognition", "Explore Aarya Innovtech's recognition for manufacturing and public sanitation projects."],
+  "/achievements": ["Smart Womaniya in Nashik | Awards and Projects", "Read about Smart Womaniya public toilets for women in Nashik, the stalls that provide work alongside them, and Aarya Innovtech's awards and certifications."],
   "/career": ["Careers in Nashik", "Explore career opportunities with Aarya Innovtech in Nashik, Maharashtra."],
   "/contact": ["Contact the Nashik Office and Factory", "Request a quotation for a Smart Buddy electronic toilet, waste composter or kiosk from Aarya Innovtech in Nashik."],
   "/new-arrivals": ["New Product Arrivals", "Discover new Aarya Innovtech public sanitation equipment and available configurations."],
